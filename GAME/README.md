@@ -1,6 +1,6 @@
 # RPG OS — playable game files
 
-**v0.9.8** develops concrete NPC lives, directed relationships and connected situations under the accepted campaign agreement. New campaigns still propose short write-only PLAY logging and announced checkpoints every 20 completed PLAY replies; either can be declined or customized. Earlier tagged downloads retain their original bytes.
+**v0.9.8, distribution revision r2** develops concrete NPC lives and relationships as they become relevant, drawing on lore and established developments without requiring a prewritten background roster. Those developments shape later scenes under the accepted campaign agreement. New campaigns still propose short write-only PLAY logging and announced checkpoints every 20 completed PLAY replies; either can be declined or customized. Earlier tagged downloads retain their original bytes.
 
 **Version 0.9.8.** This folder is a standalone, unbound game kit. It contains the GM's operating rules, the Freeform engine, blank campaign records, saving/recovery procedures and optional runtime tools. Explanatory articles, playtest campaigns, developer tests and build automation are deliberately elsewhere.
 

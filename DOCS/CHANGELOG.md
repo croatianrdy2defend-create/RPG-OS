@@ -4,6 +4,8 @@ All notable RPG OS prototype releases and design milestones are recorded here. T
 
 ## v0.9.8 — concrete people and a continuing world (2026-09-18)
 
+- **2026-09-18, same-version living-world refinement:** Lore guides creation of specific people, ties and circumstances when relevant, before dependent conduct; setup needs no prewritten background roster or fixed situation tracks. Established consequences shape later conversations, work and social life, with positive and negative cultural experience where supported and no incident quotas. Preserve prepared modules and established facts. Distribution revision `game-v0.9.8-r2` retains software version 0.9.8 and the original release assets.
+
 - Require concrete personal or entity-appropriate substance before dependent behavior, including solitary and consequential offscreen activity; temporary encounter fields use that basis.
 - Ground connected groups in specific shared history and directed relationships, with separate knowledge, expectations and feelings.
 - Connect lore, established latent circumstances and experienced events through existing owners; retain facts, intentions and outcomes at their actual scope.

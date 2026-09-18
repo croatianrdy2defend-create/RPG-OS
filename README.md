@@ -30,9 +30,9 @@ you cannot save changes.
 
 What it can do directly depends on the app's browser, file and terminal access. It may prepare the files itself or guide you through downloading them and attaching the folder. [More about agent-assisted installation](DOCS/BEGINNER_GUIDE.md#ask-your-ai-agent-to-help-with-installation). The manual walkthrough below remains available.
 
-### [Download RPG OS v0.9.8 — game files only](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8/RPG_OS_v0.9.8_Game.zip)
+### [Download RPG OS v0.9.8 — game files only](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8-r2/RPG_OS_v0.9.8_Game.zip)
 
-This is the current **game-only**, universal and unbound **v0.9.8** kit. It contains the playable RPG OS files with no preset world, character or campaign history; repository documentation, playtest archives and developer tooling stay outside the download. RPG OS is free to download; your AI application's access requirements and usage costs are separate.
+This is the current **game-only**, universal and unbound **v0.9.8** kit, distribution revision **r2**. It contains the playable RPG OS files with no preset world, character or campaign history; repository documentation, playtest archives and developer tooling stay outside the download. RPG OS is free to download; your AI application's access requirements and usage costs are separate.
 
 ### 1. Download and extract
 
@@ -77,9 +77,9 @@ Keep only one chat actively playing a campaign. After a verified save, copy the 
 
 **Stuck? [Read the step-by-step guide and troubleshooting](DOCS/BEGINNER_GUIDE.md).** If asking for help, mention your AI app, model, the step you reached and the exact error or response.
 
-[Browse game files](GAME/README.md) · [Quick start](GAME/QUICKSTART.md) · [Installation](GAME/INSTALLATION.md) · [Game-only release and checksums](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8)
+[Browse game files](GAME/README.md) · [Quick start](GAME/QUICKSTART.md) · [Installation](GAME/INSTALLATION.md) · [Game-only release and checksums](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8-r2)
 
-> GitHub's green **Code → Download ZIP** downloads the whole development repository. Players normally want the [current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8/RPG_OS_v0.9.8_Game.zip) instead. Earlier releases retain their original tags and assets.
+> GitHub's green **Code → Download ZIP** downloads the whole development repository. Players normally want the [current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8-r2/RPG_OS_v0.9.8_Game.zip) instead. Earlier releases retain their original tags and assets.
 
 ## Three separate places
 
@@ -102,7 +102,7 @@ The report covers successes, failures, deliberately corrupted saves, conversatio
 
 [Why I built RPG OS](DOCS/OVERVIEW.md) · [Architecture](DOCS/ARCHITECTURE.md) · [How the mechanics work](DOCS/MECHANICS.md) · [Host compatibility](DOCS/HOST_CONTRACT.md) · [Verification](DOCS/VERIFICATION.md)
 
-**Current software: v0.9.8.** This release grounds NPC behavior in concrete personal lives and relationships, develops connected situations beyond the PC's immediate task, and preserves meaningful opportunities, routine expertise and quiet enjoyment. Consequential facts survive saves while genuinely open details remain authorable. The short write-only log and announced 20-reply checkpoint proposal for new campaigns remain. [Release changes and limits](DOCS/releases/V0.9.8_CHANGES.md) · [Game-only distribution](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8) · [Package contents and checks](DOCS/DISTRIBUTION.md).
+**Current software: v0.9.8.** This release grounds NPC behavior in concrete personal lives and relationships, develops connected situations beyond the PC's immediate task, and preserves meaningful opportunities, routine expertise and quiet enjoyment. Lore guides contextual creation; established developments shape later conversations, social life and opportunities. Consequential facts survive saves while genuinely open details remain authorable. The short write-only log and announced 20-reply checkpoint proposal for new campaigns remain. [Release changes and limits](DOCS/releases/V0.9.8_CHANGES.md) · [Game-only distribution](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8-r2) · [Package contents and checks](DOCS/DISTRIBUTION.md).
 
 For an existing campaign, keep a complete backup and use the [protected upgrade procedure](GAME/ADMIN/UPGRADE_V08.md). Never overwrite live campaign records with blank installation templates.
 

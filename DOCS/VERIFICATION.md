@@ -1,5 +1,11 @@
 # RPG OS experimental verification
 
+## v0.9.8 same-version refinement — contextual living world (2026-09-18)
+
+The revised setup and runtime instructions passed unbound structural validation, all **17 distribution tests**, and **485 retained regression cases: 475 passed, 10 platform-specific skips, zero failed suites**. Separate source review checked contextual creation, preservation of prepared facts, current-state ownership and absence of private campaign content. No schema, engine, campaign template or package inventory changed. These checks do not demonstrate natural GM behavior; new behavioral trials remain **NOT RUN**.
+
+The release selector passed Bash syntax checking and six mocked cases: unused original tag, reuse of its matching tree, new r2, reuse of matching r2, new r3, and remote lookup failure stopping publication. The revised distribution is `game-v0.9.8-r2`, with software version **0.9.8** and historical tags/assets preserved. The existing 48-file published-evidence integrity check also passed; it remains historical gameplay evidence, not a test of this refinement.
+
 ## v0.9.8 — concrete people and a continuing world
 
 Local Windows verification on 18 September 2026 completed **485 regression cases: 475 passed, 10 platform-specific skips, zero failed suites** across all 17 retained suites. All **17 standalone distribution tests passed**. The unbound GAME validator returned **PASS with no findings**; the unchanged 67-file inventory contains only generic runtime files and empty campaign templates. Changed documentation's local Markdown targets resolved, and a separate public-content review found no private campaign data.

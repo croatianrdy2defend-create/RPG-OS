@@ -1,10 +1,10 @@
 # Game-only distribution and repository layout
 
-**Current download: universal, unbound v0.9.8.** See [the release changes](releases/V0.9.8_CHANGES.md) and [verification scope](VERIFICATION.md). The repository separation described below was introduced on 11 September under v0.9.6; its historical verification remains identified separately. Distribution checks are not campaign playtests.
+**Current download: universal, unbound v0.9.8, distribution revision r2.** See [the release changes](releases/V0.9.8_CHANGES.md) and [verification scope](VERIFICATION.md). The repository separation described below was introduced on 11 September under v0.9.6; its historical verification remains identified separately. Distribution checks are not campaign playtests.
 
 ## Choose what to download
 
-[Download the current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8/RPG_OS_v0.9.8_Game.zip). The [v0.9.8 distribution release](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8) includes the playable asset, SHA-256 checksums and a file manifest. Earlier releases, including the v0.9.7 packaging revisions, retain their original assets and tags.
+[Download the current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8-r2/RPG_OS_v0.9.8_Game.zip). The [v0.9.8 distribution release](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8-r2) includes the playable asset, SHA-256 checksums and a file manifest. The software version, ZIP filename and extracted folder remain 0.9.8. The separate `game-v0.9.8-r2` tag identifies this revision; the original `game-v0.9.8` release and all earlier releases retain their assets and tags.
 
 GitHub's **Code → Download ZIP** remains a complete repository download. GitHub's automatically generated source-code archives also contain the repository. The explicitly named `_Game.zip` asset is the smaller playable download.
 
