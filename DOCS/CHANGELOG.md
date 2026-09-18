@@ -2,6 +2,19 @@
 
 All notable RPG OS prototype releases and design milestones are recorded here. The project is in public testing; version labels describe protocol releases, not proof of long-campaign reliability.
 
+## v0.9.8 — concrete people and a continuing world (2026-09-18)
+
+- Require concrete personal or entity-appropriate substance before dependent behavior, including solitary and consequential offscreen activity; temporary encounter fields use that basis.
+- Ground connected groups in specific shared history and directed relationships, with separate knowledge, expectations and feelings.
+- Connect lore, established latent circumstances and experienced events through existing owners; retain facts, intentions and outcomes at their actual scope.
+- Advance implicated independent activity through accepted time, conditions and actual means; preserve meaningful finite opportunities, professional expertise, PC agency, failure consequences and quiet enjoyment.
+- Retain consequential relationships while leaving genuinely open facts authorable; keep working context bounded and selected log notes concise, including necessary new private facts without repeated per-turn audits.
+- Preserve proposed write-only logging and announced 20-reply checkpoints for new campaigns, and all accepted policies for existing campaigns.
+- Fix CRLF archive-row insertion and first-bind log validation; retain legacy evidence compatibility without a schema migration.
+- Publish the universal unbound game-only kit as game-v0.9.8, with current documentation and protected upgrade guidance. Historical tags, assets and playtest evidence remain unchanged.
+
+See [release notes](releases/V0.9.8_CHANGES.md) and [verification limits](VERIFICATION.md). Mechanical checks are not proof of LLM behavioral reliability; new independent-model and human trials remain NOT RUN.
+
 ## v0.9.7 — practical pacing and long-campaign maintenance (2026-09-12)
 
 - **2026-09-14, same-version persistence-default update:** New campaigns now propose the existing write-only PLAY log by default and announced CHECKPOINTs every 20 completed PLAY replies. END SESSION SAVE remains the full-save boundary. Players can decline or customize either during setup; existing bound campaigns keep their accepted persistence policy unless recalibrated. Version remains **v0.9.7**.

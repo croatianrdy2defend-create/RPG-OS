@@ -49,9 +49,9 @@ Once setup is complete, review and accept the campaign proposal as described in 
 
 ## Step 1: Get the game files
 
-1. **[Download the current RPG OS v0.9.7 game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.7-r2/RPG_OS_v0.9.7_Game.zip).** This small archive contains only the playable files; you do not need the full GitHub repository.
+1. **[Download the current RPG OS v0.9.8 game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8/RPG_OS_v0.9.8_Game.zip).** This small archive contains only the playable files; you do not need the full GitHub repository.
 2. Extract the ZIP. Windows: right-click → **Extract All**. macOS: double-click. On other systems, use your file manager's extract function.
-3. Move or copy the extracted **RPG_OS_v0.9.7** folder to a location you can find again, such as Documents, and rename that copy to your campaign's name if you want.
+3. Move or copy the extracted **RPG_OS_v0.9.8** folder to a location you can find again, such as Documents, and rename that copy to your campaign's name if you want.
 4. Open that folder until these folders appear together:
 
 ```text
@@ -70,7 +70,7 @@ Your campaign folder/       ← open THIS folder in the AI app
 
 Keep all included files and folders together. The `.md` files are ordinary text documents; the extension stands for Markdown. You do not have to read or edit them to begin.
 
-If you use GitHub's green **Code → Download ZIP**, GitHub will still download the entire development repository. That works, but ordinary players should use the [game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.7-r2/RPG_OS_v0.9.7_Game.zip) above instead.
+If you use GitHub's green **Code → Download ZIP**, GitHub will still download the entire development repository. That works, but ordinary players should use the [game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8/RPG_OS_v0.9.8_Game.zip) above instead.
 
 ## Step 2: Give the AI access to your campaign
 
@@ -143,7 +143,7 @@ To finish the session:
 
 **Wait for the save confirmation before closing the chat.** It should identify the save and say what was actually written and verified, including any relevant limitation or unfinished step. “I will save” is a promise to act, not confirmation that it happened.
 
-New campaigns default to a tiny write-only outcome note after each completed PLAY response and an announced CHECKPOINT every 20 completed PLAY replies. You can decline either during setup or disable/customize them later through recalibration. Checkpointing is not a background service. A checkpoint protects the current state but does not archive new exact dialogue. Use a full **Save** before leaving a chat or changing your GM/model/reasoning setting. [Save and switching details](../GAME/INSTALLATION.md#continuing-with-another-model).
+New campaigns default to a compact write-only factual note after each completed PLAY response and an announced CHECKPOINT every 20 completed PLAY replies. You can decline either during setup or disable/customize them later through recalibration. Checkpointing is not a background service. A checkpoint protects the current state but does not archive new exact dialogue. Use a full **Save** before leaving a chat or changing your GM/model/reasoning setting. [Save and switching details](../GAME/INSTALLATION.md#continuing-with-another-model).
 
 ## Step 6: Continue next time
 
@@ -195,4 +195,4 @@ Share your operating system, AI application, model/reasoning setting if known, t
 
 [In-game Quick start](../GAME/QUICKSTART.md) · [Installation and alternate workflows](../GAME/INSTALLATION.md) · [Everyday requests](../GAME/COMMANDS.md) · [Optional playtest guidance](ADMIN/PLAYTEST_V08.md)
 
-This guide explains the existing v0.9.7 workflow. It does not change game rules, turn on optional policies or certify every AI host. Desktop labels and sign-in instructions were checked against the linked official OpenAI documentation on 12 September 2026. The beginner instructions still need feedback from first-time users.
+This guide explains the v0.9.8 workflow. It does not change game rules, turn on optional policies or certify every AI host. Desktop labels and sign-in instructions were checked against the linked official OpenAI documentation on 12 September 2026. The beginner instructions still need feedback from first-time users.

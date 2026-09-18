@@ -134,13 +134,19 @@ class AgentInstructionTests(unittest.TestCase):
         # A small explicit scope contract supplements the routing checks. It
         # does not prove that surrounding prose or model behavior respects it.
         introduction = self.agent.split("\n## ", 1)[0]
-        self.assertIn("not a permanent profile", normalized(introduction))
-        self.assertRegex(normalized(introduction), r"\bpermission\b.*\bwrite\b.*\bplay\b")
+        for scope in ("temporary encounter state", "enduring circumstances and relationships",
+                      "no additional file-write grant"):
+            self.assertIn(scope, normalized(introduction))
         retention = normalized(section(self.agent, "Retain, save and transfer honestly"))
         self.assertIn("no private dossier write", retention)
-        self.assertIn("one short factual note", retention)
-        self.assertIn("without per-turn state reads", retention)
-        self.assertIn("play creates no files here", normalized(read("INSTANCE/PEOPLE/README.md")))
+        self.assertIn("unchanged profiles need no repetition", retention)
+        self.assert_route(section(self.agent, "Retain, save and transfer honestly"),
+                          "ADMIN/PLAY_PERSISTENCE.md", owner="OS/AGENT_STATE.md")
+        log_procedure = normalized(read("ADMIN/PLAY_PERSISTENCE.md"))
+        self.assertIn("one or two concise sentences", log_procedure)
+        self.assertIn("do not inspect persistence files each turn", log_procedure)
+        self.assertIn("do not reread the log", log_procedure)
+        self.assertIn("ordinary play writes no files here", normalized(read("INSTANCE/PEOPLE/README.md")))
         # Deliberately keep the existing prose-schema regression: required
         # behavioral coverage does not make five persisted fields compulsory.
         self.assertIn("def test_existing_people_prose_needs_no_agent_state_fields(",
@@ -172,7 +178,7 @@ class AgentInstructionTests(unittest.TestCase):
         self.assert_route(bootstrap, "OS/LAW.md")
         self.assertNotIn("OS/AGENT_STATE.md", bootstrap)
         self.assertNotIn("TEST_AGENT_STATE.md", bootstrap)
-        self.assertIn("do not load it at every startup", normalized(self.agent))
+        self.assertIn("no startup or per-dialogue read is required", normalized(self.agent))
 
     def test_behavioral_cases_have_separate_unrun_status_and_pass_criteria(self) -> None:
         cases = section(self.cases, "Behavioral cases")

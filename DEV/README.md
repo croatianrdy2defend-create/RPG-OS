@@ -27,8 +27,8 @@ The existing regression suites predate the repository split and use paths such a
 
 ## Releases
 
-The distribution workflow reads GAME/VERSION, runs tests, builds the standalone kit and publishes a separate `game-v<version>` tag with versioned `_Game.zip`, checksum and manifest assets. Existing tags and assets are not replaced. The original v0.9.6 full-kit release remains available as historical material; the homepage points to the game-only distribution.
+The distribution workflow runs when a push to `main` changes `GAME/VERSION`, or when manually dispatched on `main`. It reads GAME/VERSION, runs tests, builds the standalone kit and publishes a separate `game-v<version>` tag with versioned `_Game.zip`, checksum and manifest assets. Its GitHub token needs `contents: write` for release creation; the workflow grants that permission only to the release job. Published notes link to the version's change notes at the exact source commit. Existing tags and assets are not replaced. The original v0.9.6 full-kit release remains available as historical material; the homepage points to the game-only distribution.
 
-The earlier repository reorganization kept v0.9.6. The current game release is v0.9.7; future releases must update GAME/VERSION and matching documentation. Source commits, byte integrity, simulated regression coverage and real play observations remain separate claims.
+The earlier repository reorganization kept v0.9.6. The current game release is v0.9.8, published as `game-v0.9.8` with the playable asset `RPG_OS_v0.9.8_Game.zip`. Future releases must update GAME/VERSION, matching documentation and the release-note entry in `legacy_map.json` used by historical-layout tests. Source commits, byte integrity, simulated regression coverage and real play observations remain separate claims.
 
 Code and automation are [MIT licensed](LICENSE). See the [contribution guide](../DOCS/CONTRIBUTING.md) for evidence standards.

@@ -1,4 +1,4 @@
-# Contributing to RPG OS v0.9.6
+# Contributing to RPG OS v0.9.8
 
 > **Repository-layout update:** current commands and packaging instructions are in [DEV/README.md](../DEV/README.md). The flat paths in the retained discussion below describe campaign workspaces and the historical developer layout; explanatory documents and regression files are no longer shipped in the player download.
 

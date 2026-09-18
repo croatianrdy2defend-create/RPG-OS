@@ -6,7 +6,7 @@ Cold explanatory reference. Open only for a specific request for an example or a
 
 ### Example: “I approach her”
 
-A woman stands beside a station departure board, watching the delayed Greyhaven service. The PC is already carrying a red glove found on the platform; it is not hers. For this Freeform illustration her supplied current basis is distracted but not distressed; waiting for that train with time for a brief exchange; seeing an approaching stranger and provisionally taking them for another traveler; no particular attraction; open to a short conversation while monitoring announcements. These facts precede her response and say nothing about the PC's purpose.
+A woman stands beside a station departure board, watching the delayed Greyhaven service. The PC is already carrying a red glove found on the platform; it is not hers. She is traveling to help her brother finish a small exhibition and enjoys being the person he calls for practical help; the delay matters because they planned to hang the final pieces together. These supplied personal facts need not be disclosed in the exchange. For this Freeform illustration her supplied current basis is distracted but not distressed; waiting for that train with time for a brief exchange; seeing an approaching stranger and provisionally taking them for another traveler; no particular attraction; open to a short conversation while monitoring announcements. These facts precede her response and say nothing about the PC's purpose.
 
 > **Player:** I approach her.
 >
@@ -20,7 +20,7 @@ Her initial assumption was allowed to be wrong; the GM neither assigned a motive
 
 ### Example: a coworker, a mistaken belief, and a fresh GM
 
-In this illustrative station scene, coworker Mara values safe maintenance. She trusts the PC's technical skill, doubts their thoroughness, and keeps a personal distance. Her supplied current basis is calm and inspecting maintenance work, prioritizing safety, perceiving the known coworker through that established mixed appraisal, experiencing no particular attraction, and open to professional cooperation. A service hatch is actually open, but Mara believes it is sealed because she read an outdated log. Her mistaken belief and the hatch's true condition are separate established facts. These are illustrative fixed facts, not results of a live test.
+In this illustrative station scene, coworker Mara takes pride in leaving equipment dependable for the next shift and is teaching a friend basic repairs on weekends; she enjoys seeing that friend become more confident. Those personal circumstances make safe maintenance concrete without requiring a secret or trauma. She trusts the PC's technical skill, doubts their thoroughness, and keeps a personal distance. Her supplied current basis is calm and inspecting maintenance work, prioritizing safety, perceiving the known coworker through that established mixed appraisal, experiencing no particular attraction, and open to professional cooperation. A service hatch is actually open, but Mara believes it is sealed because she read an outdated log. Her mistaken belief and the hatch's true condition are separate established facts. These are illustrative fixed facts, not results of a live test.
 
 | Stage | What happens and what remains true |
 |---|---|
@@ -46,6 +46,16 @@ This continuation supplies professional cooperation, while leaving the PC to car
 The valid change is as important as the continuity. Ignoring the observation would make Mara rigid; turning a careful inspection into universal affection would erase the distinction between professional trust and personal closeness. Ordinary help or initiative can be appropriate without manufacturing an obstacle.
 
 This example uses established facts and Freeform judgment, so it requires no random draw. If an eligible unknown instead uses a selected random procedure, its context and outcome meanings must be settled before obtaining real input. The result is then retained at its actual scope; repeated attempts or a new GM do not authorize another draw.
+
+## Personal lives and directed relationships
+
+These supplied examples establish facts before any dependent behavior; they are illustrations, not observed tests or templates to copy into a campaign.
+
+A solitary bookbinder enjoys restoring heavily used books because the worn margins show what readers returned to. She is saving for a better press but keeps one evening free each week to read with a friend. Those circumstances can guide attention, priorities and an offer to explain a repair; they require no hidden sorrow, conflict or disclosure to the PC. They also do not settle her current perception or willingness to accept a particular request.
+
+Two neighbors jointly repaired a storm-damaged roof last spring. One now relies on the other's judgment; the other enjoys their company but doubts their scheduling after two missed appointments. The first does not know that doubt. Their present plan to share tools rests on that specific history, with different expectations in each direction. If the PC joins them, their ongoing exchange and actual commitments continue; shared location alone would not have supplied this relationship.
+
+Establish only the relevant facts within the accepted grant. Consequential personal and relational facts retain their existing owners across a save or attention shift; an unestablished private cause of an earlier response remains unresolved. These examples add neither an all-pairs relationship matrix nor PC encounter rolls for NPC-to-NPC interaction.
 
 ## Hidden facts and testimony
 

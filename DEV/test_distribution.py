@@ -112,6 +112,24 @@ class DistributionTests(unittest.TestCase):
         with self.assertRaisesRegex(package.PackageError, 'inventory differs'):
             self.build()
 
+    def test_allowlist_cannot_admit_private_modules_engines_or_sourcebooks(self):
+        inventory = self.root / 'DEV/game_files.json'
+        approved = json.loads(inventory.read_text())
+        for relative in ('MODULES/private/MODULE.md', 'ENGINE/private_rules.md',
+                         'SOURCEBOOKS/private.pdf', 'INSTANCE/PREP.md'):
+            with self.subTest(path=relative):
+                path = self.root / 'GAME' / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('Synthetic private content, never distributable.\n')
+                inventory.write_text(json.dumps(approved + [relative]))
+                self.commit()
+                with self.assertRaisesRegex(package.PackageError, 'Campaign/module content|Unexpected directory'):
+                    self.build()
+                self.assertFalse((self.root / '.release').exists())
+                path.unlink()
+                inventory.write_text(json.dumps(approved))
+                self.commit()
+
     def test_missing_runtime_file_is_rejected(self):
         (self.root / 'GAME/OS/LAW.md').unlink(); self.commit()
         with self.assertRaisesRegex(package.PackageError, 'missing='):
@@ -123,6 +141,18 @@ class DistributionTests(unittest.TestCase):
         self.commit()
         with self.assertRaises(package.PackageError):
             self.build()
+
+    def test_unbound_save_cannot_carry_private_session_feedback(self):
+        path = self.root / 'GAME/INSTANCE/CURRENT_SAVE.md'
+        original = path.read_text()
+        replacement, count = re.subn(r'(## Session continuity\s*\n)\s*none\s*$',
+                                     r'\1\nPrivate feedback from a played session.\n', original)
+        self.assertEqual(count, 1, 'Fresh template must have one unstarted session section')
+        path.write_text(replacement)
+        self.commit()
+        with self.assertRaisesRegex(package.PackageError, 'session continuity or feedback'):
+            self.build()
+        self.assertFalse((self.root / '.release').exists())
 
     def test_dirty_tracked_game_is_rejected(self):
         path = self.root / 'GAME/OS/LAW.md'

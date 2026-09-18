@@ -1,8 +1,8 @@
 # RPG OS — playable game files
 
-Current `main` includes the **v0.9.7** saving and continuity fixes plus the 14 September same-version persistence-default update: short PLAY logging by default for new campaigns and announced checkpoints every 20 completed PLAY replies. Older tagged game ZIPs retain their original bytes.
+**v0.9.8** develops concrete NPC lives, directed relationships and connected situations under the accepted campaign agreement. New campaigns still propose short write-only PLAY logging and announced checkpoints every 20 completed PLAY replies; either can be declined or customized. Earlier tagged downloads retain their original bytes.
 
-**Version 0.9.7.** This folder is a standalone, unbound game kit. It contains the GM's operating rules, the Freeform engine, blank campaign records, saving/recovery procedures and optional runtime tools. Explanatory articles, playtest campaigns, developer tests and build automation are deliberately elsewhere.
+**Version 0.9.8.** This folder is a standalone, unbound game kit. It contains the GM's operating rules, the Freeform engine, blank campaign records, saving/recovery procedures and optional runtime tools. Explanatory articles, playtest campaigns, developer tests and build automation are deliberately elsewhere.
 
 ## Start a new campaign
 
@@ -22,7 +22,7 @@ Use this folder as the workspace root. In a full repository checkout that root i
 
 Verify saving before discarding the conversation. No setting or character is preinstalled. Python tools are optional; no custom server or developer checkout is required for ordinary play.
 
-**Do not extract a blank installation over an existing campaign.** Back up the whole campaign and follow [the protected upgrade procedure](ADMIN/UPGRADE_V08.md). This repository reorganization does not migrate or reset your saves.
+**Do not extract a blank installation over an existing campaign.** Back up the whole campaign and follow [the protected upgrade procedure](ADMIN/UPGRADE_V08.md). A program update does not regenerate established people, change accepted permissions or reset your saves.
 
 ## Optional reading — online, not required to play
 

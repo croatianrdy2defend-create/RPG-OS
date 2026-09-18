@@ -1,10 +1,10 @@
 # Game-only distribution and repository layout
 
-**Current download: v0.9.7 current build (14 September 2026).** See [the release changes](releases/V0.9.7_CHANGES.md). The repository separation described below was introduced on 11 September under v0.9.6; its historical verification remains identified separately. Distribution checks are not campaign playtests.
+**Current download: universal, unbound v0.9.8.** See [the release changes](releases/V0.9.8_CHANGES.md) and [verification scope](VERIFICATION.md). The repository separation described below was introduced on 11 September under v0.9.6; its historical verification remains identified separately. Distribution checks are not campaign playtests.
 
 ## Choose what to download
 
-[Download the current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.7-r2/RPG_OS_v0.9.7_Game.zip). The [current distribution release](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.7-r2) also includes SHA-256 checksums and a file manifest. `r2` is a packaging revision only; the software version remains **v0.9.7**. The original `game-v0.9.7` release remains a frozen earlier build, and earlier version assets and tags are not replaced.
+[Download the current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8/RPG_OS_v0.9.8_Game.zip). The [v0.9.8 distribution release](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8) includes the playable asset, SHA-256 checksums and a file manifest. Earlier releases, including the v0.9.7 packaging revisions, retain their original assets and tags.
 
 GitHub's **Code → Download ZIP** remains a complete repository download. GitHub's automatically generated source-code archives also contain the repository. The explicitly named `_Game.zip` asset is the smaller playable download.
 
@@ -20,13 +20,13 @@ Markdown is also the format of the game itself: `GAME/OS/LAW.md` and the saving 
 
 ## Workspaces and existing campaigns
 
-The folder containing `OS/AGENTS.md` is the campaign workspace. Inside a full checkout that folder is GAME; in the playable download it is the extracted `RPG_OS_v0.9.7` folder. Saved routes retain their existing names such as `INSTANCE/NOW.md`. Do not add a `GAME/` prefix inside a save or point the loader at the parent repository.
+The folder containing `OS/AGENTS.md` is the campaign workspace. Inside a full checkout that folder is GAME; in the playable download it is the extracted `RPG_OS_v0.9.8` folder. Saved routes retain their existing names such as `INSTANCE/NOW.md`. Do not add a `GAME/` prefix inside a save or point the loader at the parent repository.
 
 Existing campaigns are not automatically moved, reset or upgraded. Never extract blank `INSTANCE`, `ARCHIVE` or module templates over live files. Use the [protected upgrade procedure](../GAME/ADMIN/UPGRADE_V08.md) on a separate copy when applying program changes. Old optional documentation can remain in an existing campaign; absence of those optional documents is no longer a structural failure.
 
 ## Compatibility and safety changes
 
-The runtime validator now checks actual playable dependencies instead of requiring architecture essays, historical release notes and developer test scripts. Its existing campaign structure, path, identity, recovery, handover, agreement and archive checks remain. The validator's own diagnostic identifier is `VALIDATE-v3.2.1`; the game version is unchanged.
+The runtime validator checks actual playable dependencies instead of requiring architecture essays, historical release notes and developer test scripts. Its campaign structure, path, identity, recovery, handover, agreement and archive checks remain, with v0.9.8 guards for pristine first-bind logging initialization. Its diagnostic identifier is `VALIDATE-v3.2.2`; that diagnostic version is independent of the RPG OS release version.
 
 The new developer packager reads the committed GAME subtree, verifies it against the explicitly reviewed `DEV/game_files.json` inventory, checks exact extracted bytes and runs the extracted game's own validator. New unreviewed paths, missing operating files, links, duplicate inventory entries, tracked working changes, nonempty campaign templates and existing output collisions are rejected. Untracked files never enter the committed export. Runtime helpers are included; developer test and release scripts are not.
 

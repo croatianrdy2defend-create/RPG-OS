@@ -90,6 +90,26 @@ class SmallEditTests(unittest.TestCase):
         archive = (self.root/'ARCHIVE/sessions/fixture-s0003/01_record.md').read_text(encoding='utf-8')
         self.assertIn(request['response'], archive)
 
+    def test_close_inserts_archive_route_without_changing_crlf_rows_or_footer(self):
+        self.fx.commit()
+        path = self.root / 'ARCHIVE/INDEX.md'
+        original = path.read_bytes().replace(b'\n', b'\r\n')
+        footer = b'\r\n## Retained note\r\n\r\nKeep these exact bytes.\r\n'
+        original += footer
+        path.write_bytes(original)
+        plan = self.fx.close_plan()
+        p.close(self.root, plan)
+        updated = path.read_bytes()
+        new_rows = [line for line in updated.splitlines(keepends=True)
+                    if line.startswith(b'| fixture-s0003 |')]
+        self.assertEqual(len(new_rows), 1)
+        self.assertTrue(new_rows[0].endswith(b'\r\n'))
+        self.assertEqual(updated.replace(new_rows[0], b'', 1), original)
+        self.assertTrue(updated.endswith(footer))
+        self.assertNotIn(b'\n', updated.replace(b'\r\n', b''))
+        p.close(self.root, plan)
+        self.assertEqual(path.read_bytes(), updated)
+
 
 if __name__ == '__main__':
     unittest.main()

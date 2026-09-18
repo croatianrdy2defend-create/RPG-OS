@@ -1,12 +1,12 @@
 # How RPG OS works
 
-RPG OS v0.9.7 is an experimental file protocol for running a roleplaying campaign with an LLM. The model portrays the world and adjudicates play; readable Markdown records preserve the agreement, present state, rules, and evidence needed to continue across chats.
+RPG OS v0.9.8 is an experimental file protocol for running a roleplaying campaign with an LLM. The model portrays the world and adjudicates play; readable Markdown records preserve the agreement, present state, rules, and evidence needed to continue across chats.
 
 It is not a trained model, background server, autonomous simulation, or replacement for a rules engine. Its procedures tell a capable host how to use ordinary files. The model still has to read the right source, make sound judgments, and perform the agreed operations correctly.
 
 This guide explains the mechanics behind [Quick start](../GAME/QUICKSTART.md). For compact technical ownership notes, see [Architecture](ARCHITECTURE.md); the linked operating files contain the full procedures.
 
-**Optional write-only recording:** the selected [write-only play log](../GAME/ADMIN/PLAY_PERSISTENCE.md) appends one or two outcome sentences and leaves ongoing play in context. It performs no turn-level persistence reads, cross-checks or delivery protocol. ADMIN checkpoints compile actual changes from notes/conversation once; full SAVE additionally preserves original source and bounded review. Notes are working material, not complete dialogue or proof of delivery. Baseline examples below describe ordinary file-mode play unless stated; older trial reports do not describe this replacement workflow.
+**Write-only recording:** new-campaign setup proposes the [write-only play log](../GAME/ADMIN/PLAY_PERSISTENCE.md) and announced checkpoints every 20 completed PLAY replies; either can be declined or customized. A selected log appends a compact factual note covering outcomes and consequential first-established private facts or changes needed for continuity. Ongoing play stays in context. It performs no turn-level persistence reads, cross-checks or delivery protocol. ADMIN checkpoints compile actual changes from notes/conversation once; full SAVE additionally preserves original source and bounded review. Notes are working material, not complete dialogue or proof of delivery. Baseline examples below describe ordinary file-mode play unless stated; older trial reports do not describe this replacement workflow.
 
 The worked scenes below are original fictional illustrations, not campaign records or observed playtests. Each supplies its own situation; examples do not share a world unless stated. Unless a scene demonstrates initialization, its participants already have an established encounter basis. **Player** and **GM** show what a chat can look like. The accompanying explanations reveal selected facts for the reader; ordinary narration does not print a private-state worksheet. Any displayed dice are fixed illustration inputs, not claims that a randomizer was used. Read these cases for explanation only. Their subjects, repetition and descriptive detail supply no generation weights or defaults; worldbuilding follows [NEW GAME’s neutrality rule](../GAME/ADMIN/NEW_GAME.md#neutrality-before-worldbuilding), and PLAY follows the governing source procedures.
 
@@ -16,6 +16,7 @@ The worked scenes below are original fictional illustrations, not campaign recor
 - [What lives where](#what-lives-where)
 - [From fresh install to campaign](#from-fresh-install-to-campaign)
 - [The agreement and authorship](#the-agreement-and-authorship)
+- [Connected situations and finite opportunities](#connected-situations-and-finite-opportunities)
 - [Inside a turn](#inside-a-turn)
 - [Independent people and other agents](#independent-people-and-other-agents)
 - [Optional encounter generation: direction, then concrete state](#optional-encounter-generation-direction-then-concrete-state)
@@ -104,6 +105,8 @@ flowchart TD
 
 Binding gives the run its own campaign identity, save lineage, agreement identity, current PC bundle, and opening state. New Game does not clear a previous campaign to make room. Use a separate clean copy for another run.
 
+Every setup depth prepares enough connected people, relevant relationships and ongoing circumstances for the accepted experience. Quick start does not leave all meaningful world activity for the player to invent. No complete cast, central plot, secret or conflict quota is required.
+
 World creation establishes a usable encounter-generation method for ordinary actors and necessary opening exceptions: supported sources, applicable fields, constraints, outcome meanings and the real input method where dice are chosen. Nature, control and capabilities govern the current fields; no universal human temperament or attraction table is imposed on organisms, machines, collectives or other beings. Existing individual facts retain priority, and a newly encountered kind needs compatible authority before dependent behavior.
 
 Freeform uses established capabilities, circumstances, opposition, and stakes to judge uncertainty. It imposes no attribute list, compulsory dice system, or hidden stat block. A requested random method needs agreed meanings and an actual available randomizer or player-supplied result. More formal engines can be installed through the [adapter procedure](../GAME/ADMIN/ADD_ENGINE.md).
@@ -140,6 +143,16 @@ In this Freeform fantasy campaign, routine travel within a declared journey may 
 
 The crossing progresses within the declared trip. The GM offers an independently motivated person's proposal and stops before accepting the job, taking the case or changing the PC's destination. The woman's claim about the contents is testimony until supported; the player can investigate, negotiate or decline.
 
+## Connected situations and finite opportunities
+
+The accepted Campaign promise guides what the GM prepares: concrete work, relationships and unresolved situations suited to the desired experience. An opportunity gives the player something understandable to engage with, including relevant means, stakes or constraints. It can expire or conclude through its actual causes. Refusal does not compel participation, and a missed opportunity need not return disguised as a different offer. If a central storyline was promised, it needs continuing points of entry beyond one expiring invitation.
+
+Established expertise matters. When the player authorizes ordinary work within a character's supported capabilities, the GM can carry out its routine steps under the engine and agreed time compression, stopping before a material uncertainty, interruption or reserved choice. Expertise supplies no new knowledge or guaranteed success at a difficult task, and the player need not explain every professional habit. Chosen activities deserve enough substance to experience their results; useful pacing can include work, conversation, pleasure and quiet.
+
+For an original illustration, suppose an experienced repairer has accepted a routine instrument adjustment, with the right tools and no uncertain fault. The GM can complete the calibration and describe the restored sound. A neighbor's established invitation to an evening rehearsal remains available until its real starting time. The player may go, decline or keep working; nothing requires a secret crisis behind the rehearsal. If the repair instead reveals a consequential choice or an uncertain fault, return that decision or use the engine before proceeding.
+
+Failure retains its actual consequences, just as successful work and meaningful relationships retain theirs. The GM neither invents a consolation outcome nor forces a complication to make every success dramatic. These are instructions for model judgment; they are not reported gameplay results.
+
 ## Inside a turn
 
 Startup checks recovery first, then loads the core, current save, and accepted contract. An active handover pauses source play. A bound run also reads its compact setting brief and any active operator limits; detailed lore and mechanics stay available for targeted retrieval. Every PLAY reply follows LAW's Understand → Establish → Resolve → Portray order. Routine dialogue may make each stage brief, but does not skip the relevant basis or source before authorship.
@@ -160,11 +173,11 @@ flowchart TD
 
 Retrieval asks what could materially change this response. Exact equipment needs the current character record. A disputed promise needs its evidence body. Ordinary conversation may need neither. Direct pointers can be followed immediately; an index is useful when the route is unclear.
 
-After an event, Resolve carries its established changes into current working state before continuing, including what each affected entity actually perceived. An observer may remember a distinctive coat without having seen a face; being in the room does not prove either observation. Preserve the information at its actual scope even if that witness later leaves, while allowing inconsequential temporary mood to expire. This is a working-state duty, not permission for a per-turn file write.
+After an event, Resolve carries its established changes into current working state before continuing, including what each affected entity actually perceived. An observer may remember a distinctive coat without having seen a face; being in the room does not prove either observation. Preserve the information at its actual scope even if that witness later leaves, while allowing inconsequential temporary mood to expire. This is a working-state duty; it adds no persistence action beyond a separately selected compact log append.
 
 Before a pending action proceeds, check its current conditions, information, means and resources. A failed transmitter does not deliver a message; a replacement battery needs a supported source and actual installation before it changes the situation. Preserve the unanswered message or other unresolved consequence without treating a plan as completed. These are illustrative examples, not reported test results.
 
-Private processes advance when their recorded triggers apply. Reading a storm clock does not move it. Saving does not make the storm arrive. A time-based process advances because relevant time elapsed, while another process may depend on a specific event instead.
+At relevant entry, accepted elapsed time or changed information and conditions, consider implicated actors and processes. They may proceed, adapt, fail or finish without PC attention through their actual means and the engine; establish eligible circumstances before dependent outcomes. A time-based process advances because relevant time elapsed, while another may require a particular event. Reading a storm clock or saving does not make a storm arrive. This is bounded attention to the situation, without a whole-world scan or recurring activity roll.
 
 The [retrieval guide](../GAME/OS/RETRIEVAL.md) preserves these distinctions. It also prohibits filling missing historical wording or exact values with plausible guesses.
 
@@ -186,19 +199,22 @@ The first declaration supplied an intention, not a completed transmission or an 
 
 ## Independent people and other agents
 
-An agent's relevant state gives the GM a basis for its decisions: what it is doing, what it can perceive, what it wants and how it currently regards the matter at hand. People, creatures, machines and collectives need different kinds of description. There is no universal list of emotions or a numerical relationship meter.
+An agent's relevant state gives the GM a basis for its decisions. Before dependent conduct, every individually relevant person needs something they value, want, enjoy, protect or worry about, grounded in concrete circumstances, attachments or dispositions. This applies when alone, with other NPCs or acting out of view. Occupation, immediate business, generic virtues and an attitude toward the PC alone do not provide that personal substance. A few connected sentences can establish practical implications for attention, choices, boundaries or initiative.
+
+Affection, pleasure and hope can coexist with grief, selfishness or conflicting loyalties, but no person needs a prescribed balance, hidden secret, trauma or dramatic conflict. A private concern need not be revealed or visibly signaled; an unpleasant attitude need not conceal a sympathetic cause. Creatures, machines and collectives use their supported drives, control and mechanisms. There is no universal emotion list or numerical relationship meter.
 
 “Agent” means one of these fictional actors, including a decision-making system. The same GM portrays them through selectively retrieved facts; there are no separate AI workers running each NPC or continuously simulating the whole cast.
 
-**Individual participation activates a temporary basis.** Before an individual appraisal, attention, initiative or separately resolved response involving the PC, complete the five current fields of the [Initial Encounter Baseline](../GAME/OS/AGENT_STATE.md#initial-encounter-baseline). A bare approach can begin participation without selecting the PC's purpose; an NPC's own individual look or initiative can also activate it. Quietly observing an unaware individual does not require private state. First focused physical portrayal still follows the module-prescribed guide before description, reusing sufficient loaded guidance independently of activation.
+**Individual participation activates a temporary basis.** Before an individual appraisal, attention, initiative or separately resolved response involving the PC, complete the five current fields of the [Initial Encounter Baseline](../GAME/OS/AGENT_STATE.md#initial-encounter-baseline). A bare approach can begin participation without selecting the PC's purpose; an NPC's own individual look or initiative can also activate it. Quietly observing an unaware individual does not by itself activate a PC-directed encounter profile; any independently consequential behavior still needs its applicable personal or entity basis. First focused physical portrayal still follows the module-prescribed guide before description, reusing sufficient loaded guidance independently of activation.
 
 | Depth | What the GM needs |
 |---|---|
-| Background people or coordinated group conduct | Ordinary setting-consistent portrayal, actual shared duties and information. Shared conduct alone does not require individual baselines; no shared private attraction is inferred. |
-| Individual participation, appraisal or separately resolved personal decision | Five current fields: condition/mode, priorities/constraints, perception/appraisal, attraction, engagement stance. Recover governing facts and active values; settle eligible gaps before behavior. Each independently resolved decision owner needs its own basis. |
+| Background people or coordinated group conduct | Setting-consistent portrayal with actual shared duties and information. Relevant social dynamics also need concrete history and relationships; no crowd biography, shared private attraction or all-pairs roll matrix is required. |
+| Individually relevant behavior, including solo or NPC-to-NPC activity | Concrete enduring personal or entity basis, relevant relationships and sufficient circumstances before behavior depends on them. |
+| Individual participation, appraisal or separately resolved decision involving the PC | The personal basis plus five current fields: condition/mode, priorities/constraints, perception/appraisal, attraction, engagement stance. Recover active values and settle eligible gaps before behavior. Each independently resolved decision owner needs its own basis. |
 | Actual developments make more detail matter | Deepen the affected person as play supplies causes, disclosures or new needs. Retain durable consequences through the existing person/system owner when continuity requires them. |
 
-These are scales of resolution, not new record types. Five current determinations can be concise; there is no permanent personality worksheet or public questionnaire. An activity alone does not complete the basis. Applicable overall attraction is established even on duty, while absent perception is a precise limitation rather than zero attraction. Overall attraction includes attraction, no particular attraction or aversion within the supported attraction domain, and remains distinct from approval, trust, hostility, availability and participation. Known subtype-specific constraints survive; finer meaning can be resolved later when relevant. During active participation, reuse state through attention gaps and update only what information, events or meaningful elapsed activity affects. At genuine deactivation release inconsequential private values; retain consequential facts and unresolved matters. A later incidental encounter may generate fresh temporary values under the accepted method, but missing active state and an ongoing negotiation never supply reset authority.
+These are scales of resolution, not new record types. The enduring basis and five applicable current determinations can be concise; there is no permanent personality worksheet or public questionnaire. An activity alone does not complete the basis. Applicable overall attraction is established even on duty, while absent perception is a precise limitation rather than zero attraction. Overall attraction includes attraction, no particular attraction or aversion within the supported attraction domain, and remains distinct from approval, trust, hostility, availability and participation. Known subtype-specific constraints survive; finer meaning can be resolved later when relevant. During active participation, reuse state through attention gaps and update only what information, events or meaningful elapsed activity affects. At genuine deactivation release inconsequential private values; retain consequential facts and unresolved matters. A later incidental encounter may generate fresh temporary values under the accepted method, but missing active state and an ongoing negotiation never supply reset authority.
 
 Establish the subject from accepted world facts, circumstances and the authorized selection method before selecting portrayal references. Example frequency, image availability, document order and the PC's preferences add no population weights. Preserve actual demographics and local variation without equal quotas. Established facts come first, including private facts the PC has not learned. A deliberately unfixed property keeps its agreed trigger. A missing source remains a retrieval problem. Eligible new details follow the accepted authoring or generation method; participation does not authorize replacing inaccessible facts or selecting an unaccepted random method. The [cold agent-state procedure](../GAME/OS/AGENT_STATE.md) supplies the operating detail when needed and adds no unconditional startup read.
 
@@ -222,6 +238,14 @@ flowchart TD
 Worked examples of initial participation and continuity are in [the optional reference](ADMIN/PORTRAYAL_EXAMPLES.md#initial-participation-and-continuity). Retrieve them only for an explanatory question; their supplied actors and circumstances are not generation inputs.
 
 Stable background stays in MODULE; later mutable individual state uses PEOPLE, and collective/system state uses its selected NOW authority. Direct attention does not itself create a file or require durable promotion. A promise, consequential disclosure or continuing interaction may make retention necessary; a brief service exchange may leave nothing needing its own person record. Until the requested save succeeds, the encounter's new state remains in conversation. A full save preserves available evidence; a checkpoint preserves current state without adding that evidence. Neither can reconstruct a lost quotation or hidden determination.
+
+### Directed relationships and connected groups
+
+A group has particular history and ongoing business, not just several independent speeches aimed at the PC. Establish relevant ties before portraying their effects: who relies on whom, what each knows, what is unresolved and which expectations come from an actual shared event. Affection, attraction, resentment or loyalty can run in one direction, and the person concerned need not know about it. An interpretation is not automatically true; nearby people do not automatically know each other.
+
+For an original illustration, Sela helped Tovan finish a difficult delivery last winter. Tovan trusts her judgment because of that experience; she values his companionship but thinks he still overpromises. He does not know that assessment. Their current plan to repair a cart gives a shared subject, while their separate commitments constrain how long they can stay. The PC's arrival may change the conversation without resetting those ties or producing identical attitudes toward the newcomer. These are supplied illustrative facts, not generated or observed test results.
+
+NPC-to-NPC conduct needs sufficient personal and relational context, without a PC-directed five-field profile for every pair. Preserve an ongoing exchange through speaker changes and attention gaps, using actual causes for a joke, disagreement, interruption or departure. Neither shared history nor group preparation requires conflict. Consequential relationships survive deactivation at their existing owner; genuinely open details remain eligible for prospective authorship.
 
 Three distinctions keep the procedure honest:
 
@@ -337,7 +361,7 @@ For an entity with a wholly specified simple process, no private liking or rando
 
 A current individual baseline does not settle every later opportunity. Sending a message, fulfilling a promise or passing on a secret may remain open after an encounter. Use retained consequential facts, any still-required active basis, actual developments and applicable ENGINE procedures. If an eligible outcome lacks enough basis for grounded judgment, use the accepted fallback within scope. This does not replace the basis required before individual participation, resurrect expired trivia, or add a second roll for a settled reaction. The [fallback oracle](../GAME/OS/AGENT_STATE.md#fallback-oracle-for-eligible-unknowns) is a standing method the player can select once; it needs no permission for each eligible later use.
 
-For example, say: “Use the simple d6 fallback as our standing method for eligible unresolved outcomes when grounded judgment is insufficient.” Include this selection in the accepted setup proposal, or use [Recalibrate](../GAME/ADMIN/RECALIBRATE.md) to adopt it prospectively for an existing campaign. Installing v0.9.6 alone does not alter a diceless agreement or replace another selected method.
+For example, say: “Use the simple d6 fallback as our standing method for eligible unresolved outcomes when grounded judgment is insufficient.” Include this selection in the accepted setup proposal, or use [Recalibrate](../GAME/ADMIN/RECALIBRATE.md) to adopt it prospectively for an existing campaign. Installing v0.9.8 alone does not alter a diceless agreement or replace another selected method.
 
 Use the already accepted oracle, or the supplied convention: **one actual d6, 1–3 No and 4–6 Yes**. Set the question, eligible outcomes and time window before drawing. Even odds are a convenient game convention, not a measurement of real behavior. Preserve the result at that scope.
 
@@ -374,6 +398,10 @@ A courier has the PC's address and permission to write, but made no promise. In 
 The permitted work-and-wait stops when the agreed interruption occurs; the remaining days are not silently consumed. The scoped Yes establishes this delivery, not affection, guaranteed future correspondence or knowledge of the letter among other people. Asking again about the same seven-day window does not create another roll.
 
 ## Truth, knowledge, preparation, and history
+
+**Lore → latent world → experienced world** separates foundations, established circumstances and what play actually reveals. MODULE contains stable world and opening facts; established private circumstances are real commitments, even if the PC does not know them. Later individual and relationship changes use PEOPLE; shared situations and processes use NOW or their existing system owner. KNOWN retains the PC's learning. Revisable PREP candidates are possible developments, not a substitute for those factual owners.
+
+Facts, intentions and outcomes retain different meanings. An actor's plan has a decision owner, requirements and uncertainty; it does not become an accomplished event through preparation or saving. Conversely, a consequential fact already established to support conduct or resolution cannot return to the pool of disposable possibilities. Sparse records leave genuinely authorable gaps, while missing required sources remain retrieval gaps.
 
 These are separate questions, not one all-purpose memory:
 
@@ -647,6 +675,6 @@ The optional [validator](../GAME/TOOLS/validate.py) checks its documented struct
 
 These checks cannot prove that prose is faithful, a player accepted a choice, a transcript is complete, or a scene is well portrayed. Model readback can assess meaning but remains fallible. Human playtests assess agency, pacing, consistency, and correction burden. [Verification](VERIFICATION.md) separates these kinds of evidence.
 
-For v0.9.6, ordinary continuing campaigns are the primary next test of practical quality. Keep structural checks before delivery and use focused behavioral cases when a real failure needs diagnosis. No scripted trial schedule must be completed before the player can use this experimental release.
+For v0.9.8, ordinary continuing campaigns are the primary next test of practical quality. Keep structural checks before delivery and use focused behavioral cases when a real failure needs diagnosis. No scripted trial schedule must be completed before the player can use this experimental release.
 
 Use the records to make continuity inspectable and repairable, and report actual verification limits. The protocol helps the GM remember and act consistently; successful play still depends on reading, judgment, and the player's accepted agreement.

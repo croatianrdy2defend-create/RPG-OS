@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only structural validator for RPG OS v0.9.0 experimental.
+"""Read-only structural validator for RPG OS v0.9.8 experimental.
 
 The validator writes no report and performs no repair.  Its output is a
 point-in-time observation of the supplied tree, not a host or semantic test.
@@ -23,7 +23,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Iterable, Optional
 
 
-VALIDATOR_VERSION = "VALIDATE-v3.2.1"
+VALIDATOR_VERSION = "VALIDATE-v3.2.2"
 
 CURRENT_SAVE_FIELDS = (
     "engine", "module", "pc_record", "campaign_id", "save_id", "save_rev",
@@ -1318,6 +1318,10 @@ class Validator:
                          "unbound/bind state requires its distributed empty live register; preserve prior evidence and use a clean run")
         allowed = {"_SCHEMA.md", "CURRENT_SAVE.md", "CAMPAIGN_CONTRACT.md", "BEARING.md", "SAFETY.md",
                    "KNOWN.md", "NOW.md", "CAST_STATUS.md", "CORRECTIONS.md", "CHAR", "CHAR/README.md", "PEOPLE", "PEOPLE/README.md"}
+        if self.initial_write_only_bind():
+            # These three paths are checked by the matched journal/log helper.
+            # Legacy batches, receipts and other runtime owners remain forbidden.
+            allowed.update({"JOURNAL", "JOURNAL/HEAD.json", "PLAY_LOG.jsonl"})
         instance_root = self.root / "INSTANCE"
         for entry in sorted(instance_root.rglob("*")):
             relative = entry.relative_to(instance_root).as_posix()
@@ -2492,12 +2496,59 @@ class Validator:
         self.check_archive()
         self.check_incremental_journal()
 
+    def initial_write_only_bind(self) -> bool:
+        """Recognize the untouched compiled baseline of the first PLAY task."""
+        expected = {
+            'commit_kind': 'bind', 'save_rev': '1', 'save_parent': 'none',
+            'archive_ref': 'none', 'evidence_through': 'none',
+        }
+        if not self.bound or any(self.current.get(key) != value for key, value in expected.items()):
+            return False
+        if any(key in JOURNAL_SAVE_FIELDS or key.startswith(('journal_', 'play_log_'))
+               for key in self.current):
+            return False
+        if self.archive_rows or self.archive_folders:
+            return False
+        contract_text = (self.read_text(self.root / 'INSTANCE/CAMPAIGN_CONTRACT.md') or '').lower()
+        if ('incremental recording: write-only-log' not in contract_text or
+                'incremental persistence: enabled' in contract_text):
+            return False
+        save_text = self.read_text(self.root / 'INSTANCE/CURRENT_SAVE.md')
+        if save_text is None:
+            return False
+        body, _line, count = section_text(save_text, 'Session continuity', 2)
+        if count != 1 or (body or '').strip() != 'none':
+            return False
+        return True
+
+    def pending_first_play_log_initialization(self) -> bool:
+        """Defer only before any logging path has been created."""
+        if not self.initial_write_only_bind():
+            return False
+        journal = self.root / 'INSTANCE/JOURNAL'
+        log = self.root / 'INSTANCE/PLAY_LOG.jsonl'
+        try:
+            # An empty directory may remain after a lost HEAD; do not reinitialize.
+            if log.exists() or log.is_symlink() or journal.exists() or journal.is_symlink():
+                return False
+        except OSError:
+            return False  # Unreadable history cannot prove a pristine bind.
+        return True
+
     def check_incremental_journal(self) -> None:
         """Check the optional journal without equating baseline PASS with current truth."""
         if not (self.root / 'INSTANCE/JOURNAL/HEAD.json').exists():
             contract_text = self.read_text(self.root / 'INSTANCE/CAMPAIGN_CONTRACT.md') or ''
-            if ('incremental persistence: enabled' in contract_text.lower() or
-                    'incremental recording: write-only-log' in contract_text.lower()):
+            legacy_enabled = 'incremental persistence: enabled' in contract_text.lower()
+            write_only_enabled = 'incremental recording: write-only-log' in contract_text.lower()
+            if write_only_enabled and not legacy_enabled and self.pending_first_play_log_initialization():
+                self.metrics['incremental_persistence'] = {
+                    'recording': 'write-only-log',
+                    'status': 'awaiting-first-play-initialization',
+                }
+                self.add('INFO', 'JOURNAL_INITIALIZATION_DEFERRED', 'INSTANCE/JOURNAL/HEAD.json',
+                         'Pristine initial bind: initialize selected logging through LOAD with the actual first PLAY task before play; no prior journal or log was found')
+            elif legacy_enabled or write_only_enabled:
                 self.add('ERROR', 'JOURNAL_MISSING', 'INSTANCE/JOURNAL/HEAD.json',
                          'Enabled agreement requires its preserved journal; do not initialize over missing history')
             return
@@ -2516,6 +2567,9 @@ class Validator:
             spec.loader.exec_module(helper)
             observed = helper.status(self.root)
             self.metrics['incremental_persistence'] = observed
+            if self.initial_write_only_bind() and observed.get('recording') != 'write-only-log':
+                self.add('ERROR', 'JOURNAL_INITIAL_MODE', 'INSTANCE/JOURNAL/HEAD.json',
+                         'Initial write-only bind requires its write-only HEAD; legacy journal state needs explicit recovery or migration')
             if observed['pending']:
                 self.add('INCOMPLETE', 'JOURNAL_DELIVERY_PENDING', 'INSTANCE/JOURNAL/HEAD.json',
                          'Prepared response is recoverable but not committed; verify actual completion before dependent PLAY')

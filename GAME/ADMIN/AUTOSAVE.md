@@ -1,4 +1,4 @@
-# ADMIN — Optional announced autosave (v0.9.7)
+# ADMIN — Optional announced autosave (v0.9.8)
 
 PLAY changes no canonical files between saves; a separately selected write-only log permits only its short append.
 

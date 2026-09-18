@@ -177,7 +177,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path.cwd())
     sub = parser.add_subparsers(dest='command', required=True)
-    write = sub.add_parser('append', help='PLAY: append 1–2 sentences only')
+    write = sub.add_parser('append', help='PLAY: append one compact factual note')
     write.add_argument('--text', required=True)
     sub.add_parser('read', help='ADMIN/fresh resume only: uncompiled notes')
     sub.add_parser('export-source', help='SAVE only: original public exchanges')

@@ -238,6 +238,102 @@ class StructuralValidationTests(unittest.TestCase):
     def test_clean_unbound(self) -> None:
         self.assert_valid()
 
+    def write_only_initial_bind(self) -> None:
+        self.bind()
+        self.contract_sections['GM initiative'] += '\n\nIncremental recording: write-only-log'
+        self.save_sections['Session continuity'] = 'none'
+        self.flush()
+
+    def initialize_write_only_head(self) -> None:
+        self.write_only_initial_bind()
+        # Validate through the real helper using exact matching runtime bytes.
+        shutil.copyfile(HERE / 'persistence.py', self.root / 'TOOLS/persistence.py')
+        spec = importlib.util.spec_from_file_location('rpg_initial_bind_helper', HERE / 'persistence.py')
+        assert spec and spec.loader
+        helper = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(helper)
+        helper.initialize(self.root, 'synthetic-first-play-task')
+
+    def test_write_only_initial_bind_defers_initialization_without_writes(self) -> None:
+        self.write_only_initial_bind()
+        before, _ = validate.snapshot_tree(self.root)
+        checker = self.assert_valid()
+        self.assertEqual(checker.metrics['incremental_persistence']['status'],
+                         'awaiting-first-play-initialization')
+        self.assertTrue(any(item.code == 'JOURNAL_INITIALIZATION_DEFERRED' and item.severity == 'INFO'
+                            for item in checker.findings))
+        after, _ = validate.snapshot_tree(self.root)
+        self.assertEqual(before, after)
+        self.assertFalse((self.root / 'INSTANCE/JOURNAL').exists())
+        self.assertFalse((self.root / 'INSTANCE/PLAY_LOG.jsonl').exists())
+
+    def test_initial_bind_existing_log_never_masquerades_as_uninitialized(self) -> None:
+        self.write_only_initial_bind()
+        path = self.root / 'INSTANCE/PLAY_LOG.jsonl'
+        for content in (b'', b'{"id":"partial', b'{"id":"old","text":"Retained history"}\n'):
+            with self.subTest(content=content):
+                path.write_bytes(content)
+                self.assert_code('JOURNAL_MISSING')
+                self.assertEqual(path.read_bytes(), content)
+                self.assertFalse(any(item.code == 'JOURNAL_INITIALIZATION_DEFERRED'
+                                     for item in self.check().findings))
+
+    def test_initial_bind_orphan_journal_directory_requires_recovery(self) -> None:
+        self.write_only_initial_bind()
+        journal = self.root / 'INSTANCE/JOURNAL'
+        journal.mkdir()
+        self.assert_code('JOURNAL_MISSING')
+        self.write('INSTANCE/JOURNAL/batches/orphan.json', '{"preserved":"history"}\n')
+        self.assert_code('JOURNAL_MISSING')
+
+    def test_missing_journal_is_not_deferred_after_recorded_progress(self) -> None:
+        cases = ('legacy-policy', 'legacy-session-absence', 'session-started', 'compiled-cursor',
+                 'journal-cursor', 'checkpoint', 'archive')
+        for case in cases:
+            with self.subTest(case=case):
+                self.write_only_initial_bind()
+                if case == 'legacy-policy':
+                    self.contract_sections['GM initiative'] += '\n\nIncremental persistence: enabled'
+                elif case == 'legacy-session-absence':
+                    del self.save_sections['Session continuity']
+                elif case == 'session-started':
+                    self.save_sections['Session continuity'] = self.session_body()
+                elif case == 'compiled-cursor':
+                    self.save['play_log_through'] = '0'
+                elif case == 'journal-cursor':
+                    self.save['journal_through'] = '0'
+                elif case == 'checkpoint':
+                    self.save.update(commit_kind='checkpoint', save_rev='2', save_parent='save-01', save_id='save-02')
+                elif case == 'archive':
+                    self.archive_close()
+                self.flush()
+                self.assert_code('JOURNAL_MISSING')
+                self.assertFalse(any(item.code == 'JOURNAL_INITIALIZATION_DEFERRED'
+                                     for item in self.check().findings))
+                self.save.pop('play_log_through', None)
+                self.save.pop('journal_through', None)
+
+    def test_initial_write_only_head_validates_then_reports_uncompiled_notes(self) -> None:
+        self.initialize_write_only_head()
+        checker = self.assert_valid()
+        self.assertEqual(checker.metrics['incremental_persistence']['recording'], 'write-only-log')
+        self.assertFalse(any(item.code == 'JOURNAL_INITIALIZATION_DEFERRED' for item in checker.findings))
+        self.write('INSTANCE/PLAY_LOG.jsonl', json.dumps({'id': 'a' * 32, 'text': 'Synthetic accepted progress.'}) + '\n')
+        self.assert_code('PLAY_LOG_UNCOMPILED', 'INCOMPLETE')
+
+    def test_initial_write_only_head_rejects_foreign_identity_and_legacy_mode(self) -> None:
+        self.initialize_write_only_head()
+        path = self.root / 'INSTANCE/JOURNAL/HEAD.json'
+        original = json.loads(path.read_bytes())
+        for key, value in (('campaign_id', 'other-campaign'), ('base_save_id', 'other-save')):
+            with self.subTest(field=key):
+                path.write_text(json.dumps(dict(original, **{key: value})), encoding='utf-8')
+                self.assert_code('JOURNAL_INVALID')
+        legacy = dict(original, schema='rpg-journal-v1', mode='foreground-confirmation')
+        del legacy['recording']
+        path.write_text(json.dumps(legacy), encoding='utf-8')
+        self.assert_code('JOURNAL_INITIAL_MODE')
+
     def session_body(self, **changes: str) -> str:
         values = dict(session_id="play-session-01", phase="active", opening_save="save-01", feedback="not-due")
         values.update(changes)

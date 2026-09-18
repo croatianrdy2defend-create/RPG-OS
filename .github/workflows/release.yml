@@ -38,6 +38,7 @@ jobs:
           [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
           tag="game-v$version"
           prefix="RPG_OS_v${version}_Game"
+          test -f "DOCS/releases/V${version}_CHANGES.md"
           remote_tag="$(git ls-remote --tags origin "refs/tags/$tag" "refs/tags/$tag^{}")"
           if [ -n "$remote_tag" ]; then
             git fetch --no-tags origin "refs/tags/$tag:refs/tags/$tag"
@@ -69,6 +70,7 @@ jobs:
             'This standalone download excludes explanatory documentation, published playtests, developer tests and repository automation. Essential GM operating instructions and optional runtime tools remain included.' \
             'Extract the ZIP and use the folder containing OS/AGENTS.md as the campaign workspace. Never overwrite a live campaign with blank installation records.' \
             "Software version: $version. Source commit: $GITHUB_SHA. This is a separated distribution; older version tags and assets are not replaced." \
+            "[Changes in v$version](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/DOCS/releases/V${version}_CHANGES.md)" \
             '[Documentation](https://github.com/croatianrdy2defend-create/RPG-OS/tree/main/DOCS) · [Playtests](https://github.com/croatianrdy2defend-create/RPG-OS/tree/main/TEST_REPORTS)' > "$RUNNER_TEMP/game-notes.md"
           gh release create "$tag" ".release/$prefix.zip" ".release/$prefix.SHA256SUMS" ".release/$prefix.manifest.json" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RPG OS v$version — Game files only" \

@@ -1,6 +1,6 @@
 # Documentation — optional reading
 
-The playable kit is in [GAME/](../GAME/README.md). **Nothing in this documentation folder needs to be downloaded to start a campaign.** Operational instructions that the GM actually follows stay inside GAME.
+The playable kit is in [GAME/](../GAME/README.md). **Nothing in this documentation folder needs to be downloaded to start a campaign.** Operational instructions that the GM actually follows stay inside GAME. The current universal, unbound release is **v0.9.8**; see [what changed](releases/V0.9.8_CHANGES.md), [distribution](DISTRIBUTION.md) and [verification limits](VERIFICATION.md).
 
 | Read about | Document |
 |---|---|

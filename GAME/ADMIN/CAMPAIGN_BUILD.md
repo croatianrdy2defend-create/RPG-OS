@@ -10,9 +10,9 @@ Offer a short relevant selection: world/ordinary life; places and exploration; p
 
 World detail, dynamics, accounting precision, and mechanical complexity are independent. Detailed means depth inside a selection, not every domain, massive rosters, or a larger resident prompt. Keep one cohesive body until independent retrieval would benefit from a split.
 
-Selected depth does not enable the [write-only play log](PLAY_PERSISTENCE.md). If requested, include its single short append, actual host write capability, ADMIN checkpoint cadence and full-save evidence/review behavior in NEW_GAME's existing proposal. It requires no per-turn source verification, fuller NPC dossiers or additional fictional events.
+Selected depth does not itself enable persistence. Include NEW_GAME's proposed standard [write-only play log](PLAY_PERSISTENCE.md) and announced 20-reply checkpoint cadence in the same compact proposal unless declined or customized. Record the accepted selection and actual host write capability, including ADMIN compilation and full-save evidence/review behavior. It requires no per-turn source verification, fuller NPC dossiers or additional fictional events.
 
-The optional portrayal and investigation notes below help only when recurring people or consequential hidden facts need preparation. Select them by relevance and accepted depth/authoring grants. They add no required fields, files, interview rounds, or normal-startup reads; a short paragraph in an existing authoritative body is enough. Examples illustrate drafting, not facts to import into a campaign.
+The portrayal and investigation notes below are optional drafting aids; [AGENT_STATE's concrete personal-basis minimum](../OS/AGENT_STATE.md#nature-and-control) applies at every setup depth and to individually relevant people regardless of recurrence. Select extra detail by relevance and accepted authorship. These aids add no required fields, files, interview rounds or normal-startup reads. A short paragraph in an existing authority can suffice. Examples illustrate drafting, not facts to import into a campaign.
 
 ## The actual agreement
 
@@ -44,6 +44,8 @@ A category does not automatically determine individual conduct. Explicitly estab
 
 Produce the public Setting Brief under the three required headings. Keep named cast, mutable state, detailed lore, private truth, preparation, and future events cold. Available depth names real capabilities and when their detail is needed, not a compulsory reading list. Local variation need not display every world category.
 
+Turn sufficient lore into a connected latent world before play: concrete participants, relationships, current business and unresolved situations within the accepted scope. Existing MODULE PEOPLE/INST/WORLD/TRUTH bodies own opening facts; later PEOPLE and NOW own personal and shared developments. Experienced scenes and KNOWN expose only what the viewpoint actually encounters or learns. A possible scene remains revisable preparation; an established intention is a fact about its owner, not a guaranteed outcome. The accepted play form determines whether a central storyline, finite undertaking or open-ended activity needs preparation. Offer meaningful points of entry without assigning PC participation or preparing the entire world.
+
 If the module prescribes focused portrayal guidance, Available depth advertises the first focused description that requires it and the matching capability. Verify the narrow guide route during setup. A brief's compatible anatomy facts do not replace an applicable portrayal method; sufficient loaded guidance can be reused.
 
 ## Optional systems: enough to operate and resume
@@ -66,7 +68,7 @@ Distinguish OOC session procedures from fictional clocks. Ending a session advan
 
 An authored location may fix its contents and triggers. An entered room's established contents apply without a separate invitation to introduce them. Unexplored content can remain open where the accepted source/fairness policy permits.
 
-Prepared possibilities are candidates, not live events. They may describe contact conditions, stakes, constraints, and dependencies. Keep them separate from established hidden facts and live processes. Fix an uncertainty before resolving an attempt when the selected experience depends on an independently existing answer; do not choose the hidden answer after seeing the player's guess or result.
+Prepared possibilities are candidates, not live events. They may describe contact conditions, stakes, constraints, and dependencies. Keep them separate from established hidden facts and live situations. An actual actor's intention or ongoing undertaking has an owner, means, constraints and relevant next conditions; it can develop without PC attention when accepted fictional time or circumstances support action. Resolve what occurs before reporting its consequences. Do not tick every institution or force an incident each day. Fix an uncertainty before resolving an attempt when the selected experience depends on an independently existing answer; do not choose the hidden answer after seeing the player's guess or result.
 
 An explicitly accepted fixed destination/outcome is structured authority within its scope, not an inactive possibility merely because it concerns the future. Record its governing agreement and applicable conditions separately from optional seeds. Preserve genuine uncertainty elsewhere and never represent a predetermined resolution as an open roll.
 
@@ -98,7 +100,7 @@ For a campaign promising a solvable factual investigation, check that its import
 
 ### People, factions, and institutions
 
-Use NEW_GAME’s [Independent agents at the selected depth](NEW_GAME.md#independent-agents-at-the-selected-depth) and its single source-compatible baseline/lifecycle proposal. Develop only actors whose opening participation, consequential recurrence or independent action matters. Supplied capacities, constraints, history and control govern individualization; use genuinely shared state for coordinated conduct and a separate basis for independently resolved participants.
+Use NEW_GAME’s [Independent agents at the selected depth](NEW_GAME.md#independent-agents-at-the-selected-depth) and its single source-compatible baseline/lifecycle proposal. Develop actors whose opening participation, connected opportunities, consequential recurrence or independent activity matters, applying [AGENT_STATE's personal basis](../OS/AGENT_STATE.md#nature-and-control) before dependent conduct. Supplied capacities, constraints, history and control govern individualization; use genuinely shared state for coordinated conduct and a separate basis for independently resolved participants.
 
 Retrieve governing world/role/portrayal guidance only as needed. Preserve supported limits, individual exceptions and local variation without population weights from examples or representation quotas. Keep each result in its existing owner; do not invent a roster or mandatory biography. An established actor acts when due without waiting for PC attention, while an invented actor’s existence requires no appearance. Use stable person ids only where enduring routing needs them.
 
@@ -106,7 +108,7 @@ Throughout participation, reuse the established basis and update affected values
 
 #### Optional portrayal anchor for a recurring person
 
-If an important person is likely to become generic in play, add a small usable anchor: their recurring priority, usual conversational approach, one representative line or other mode of expression, a relevant constraint, and how pressure may change their response. Select only useful details. Speech, human body language, individual psychology, and a particular number of quirks are not requirements.
+For an already substantively established person who needs an expression aid, optionally add a small portrayal anchor: their recurring priority, usual conversational approach, one representative line or other mode of expression, a relevant constraint, and how pressure may change their response. Select only useful details. Speech, human body language, individual psychology, and a particular number of quirks are not requirements.
 
 Ground an existing person's anchor in accepted facts or actual prior portrayal. A sample line is an illustration, not historical dialogue or a phrase to repeat in every scene. Stable anchors stay with the existing baseline; a current objective, attitude, resource, or relationship stays in its one current authority. Retrieve that current context when it matters rather than duplicating it in the anchor. Supported changes can override an old baseline; do not freeze a person forever to preserve a voice note.
 
@@ -122,7 +124,7 @@ A campaign may explicitly authorize chapter progression or transitions. State th
 
 ### Relationships and social structures
 
-Track established connections at useful granularity: trust, obligation, access, conflict, care, affiliation, attraction, or other relevant aspects. Preserve consequential promises and short representative episodes/quotes rather than reducing every relationship to a score.
+Track established connections among NPCs as well as with the PC: trust, obligation, access, conflict, care, affiliation, attraction, or other relevant aspects. Relevant groups should have enough existing familiarity, disagreement or shared business to act together before the PC speaks. Relationships may be asymmetric. Keep each consequential connection at one person/shared-situation owner and reference it elsewhere; no all-pairs social graph or numeric score is required. Preserve consequential promises and short representative episodes/quotes.
 
 Do not presume human pair-bonding, exclusivity, romance, family structure, or one social model. An NPC can initiate and respond independently. The player controls undelegated PC participation and commitments; a declared act may be resolved without asking permission for the same act again.
 
@@ -145,12 +147,12 @@ A new engine needs known procedures and inputs. Do not use world detail, agreeme
 Before returning to NEW GAME:
 
 1. Check selected domains and the five named clauses fit the accepted agreement. Resolve only meaningful contradictions. If a proposed direction is genuinely outside the premise, handle return/recalibration/ending OOC rather than inventing fictional barriers; ordinary established consequences within the premise still proceed.
-2. Identify opening dependencies: mechanics, current values, live conditions, player-owned decisions, and a usable baseline procedure for the relevant entity types. Check all five current fields for individuals whose opening participation requires them, with precise perception/source limitations where applicable. Ensure only relevant cues/routes enter T0's five readable sections; do not initialize every group member or dormant possibility.
+2. Identify opening dependencies: mechanics, current values, live conditions, player-owned decisions, and a usable baseline procedure for the relevant entity types. Check that relevant relationships, current business and accessible situations allow meaningful continuation without requiring the player to invent them. Check all five current fields for individuals whose opening participation requires them, with precise perception/source limitations where applicable. Ensure only relevant cues/routes enter T0's five readable sections; do not activate every background person or dormant possibility.
 3. For interacting systems, walk one representative cause through its consequences exactly once, with a selected owner for each changed value.
 4. Rehearse one meaningful retrieval for each complex capability, including the applicable generation procedure and any prescribed focused-portrayal guide. Repair routes that require reading unrelated private material or discovering an unknown hierarchy. Check that the brief advertises the guide's actual first-focus trigger; a compatible description alone does not verify prior retrieval.
 5. Return the brief, real capability bodies, essential routes, source/private envelopes, and meaningful unknowns for the single NEW GAME review.
 
-Prepare or reuse LOAD’s one encounter rehearsal for the accepted source/method combination. Exercise an individual response and applicable group-to-individual boundary with clearly synthetic inputs; real test draws require predefined mappings. Keep the observations with setup verification, not campaign canon. Changed methods invalidate only affected coverage; an unrun exercise or inapplicable group is labelled honestly.
+Prepare or reuse LOAD’s one encounter rehearsal for the accepted source/method combination. Exercise an individual response and applicable group-to-individual boundary with clearly synthetic inputs; real test draws require predefined mappings. Within that same example, check distinct participants can pursue shared or differing business, the PC can decline involvement, and the relevant private state can be recovered after a transition. A quiet outcome is valid. Keep observations with setup verification, not campaign canon; this adds no rehearsal round or per-scene quota. Changed methods invalidate only affected coverage; an unrun exercise or inapplicable group is labelled honestly.
 
 Check session readiness once across this setup: relevant current/history routes where actual history exists, the scope for useful conditional preparation, any real engine-hook source and effect owner with session/boundary/rule repeat protection, and the feedback carry-forward path through Session continuity, evidence and optional post-bind PREP. Reuse this check in NEW_GAME and LOAD. It verifies readiness, not observed play; do not manufacture history, populated PREP or an extra rehearsal to satisfy it.
 
@@ -161,3 +163,15 @@ Do not persist here. The shared LOAD bind commits the accepted work with recover
 Retrieve `https://github.com/croatianrdy2defend-create/RPG-OS/blob/main/DOCS/ADMIN/PORTRAYAL_EXAMPLES.md` only when an explanatory example is needed. Keep case details outside operational instructions and current campaign facts; they supply no default personality, mood, constraint, appearance or response.
 
 Use established facts before eligible new authorship. Do not paste an example onto a person after dice to justify the outcome. No quota requires a quirk, gesture, conflict or emotional disclosure each turn. Quiet, ordinary and cooperative scenes can stand on their own. Removing a person from the active resume cues retires a retrieval cue, not their durable record, obligations or future trigger.
+
+### Compact personal basis
+
+These fictional examples establish personal facts before dependent behavior. They are not a cast, required personality mix or prepared outcome for any campaign. Use the same minimum during setup and ordinary creation of a newly relevant person; expand only when useful.
+
+**An existing celebration group.** A performer is celebrating a first paid booking and hopes the friends who came will enjoy it. One friend is proud and privately attracted to the performer, who does not know; the friend is reluctant to risk their friendship by declaring it. Another is happy for the performer but misses their time together as the performer's social circle grows. That jealousy is the friend's experience, not proof of deliberate exclusion. These directed ties can shape attention, invitations and reactions without a forced confession, argument, mutual attraction or PC involvement.
+
+**A sociable person encountered alone.** A traveler is enjoying a celebration after completing a qualification and likes exchanging music recommendations. Years ago they survived a serious transport accident; they now prefer arranging their own ride home and rarely explain why. Their pleasure tonight is sincere. This private history can inform that boundary without a visible symptom, disclosure, diagnostic label or scene about it. Establish no additional effects merely to explain an earlier gesture or the PC's guess.
+
+**A contented craftsperson.** A craftsperson takes pleasure in repairing neighbors' possessions and teaching an apprentice. They hope to display their work at a fair; today a promised repair comes first. That basis can shape what the craftsperson discusses, offers or postpones. No hidden suffering, conflict or moral flaw is needed to make the person particular; completing the repair and entering the fair remain outcomes to resolve.
+
+Keep such facts with the existing person or shared-situation owner through the selected persistence procedure. They add no temporary fields, personality rolls, separate background simulation or obligation to reveal everything in the first exchange.

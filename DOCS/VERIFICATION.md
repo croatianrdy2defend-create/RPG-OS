@@ -1,5 +1,15 @@
 # RPG OS experimental verification
 
+## v0.9.8 — concrete people and a continuing world
+
+Local Windows verification on 18 September 2026 completed **485 regression cases: 475 passed, 10 platform-specific skips, zero failed suites** across all 17 retained suites. All **17 standalone distribution tests passed**. The unbound GAME validator returned **PASS with no findings**; the unchanged 67-file inventory contains only generic runtime files and empty campaign templates. Changed documentation's local Markdown targets resolved, and a separate public-content review found no private campaign data.
+
+New regression coverage checks pristine first-bind deferral, partial or missing logging history, foreign/legacy HEAD rejection, pending-note status, CRLF archive insertion with byte-preserved old rows and idempotent retry, and rejection of private module/engine/sourcebook or live-session content even when proposed for packaging. Current commands and exact-commit packaging requirements are in [DEV/README.md](../DEV/README.md); [release notes](releases/V0.9.8_CHANGES.md) describe the change and upgrade boundary. These are helper, structural and package checks, not observed GM behavior.
+
+The existing published evidence integrity check passed for **48 hashed files, 30 sessions, 260 player/GM exchanges and 27 checked citations**. It checks the retained v0.9.5 publication, not new gameplay. Historical results below keep their original versions, dates and limitations.
+
+Fresh independent-model or human behavioral trials for concrete personal lives, directed relationships, connected groups, independent situations, professional execution and quiet enjoyment are **NOT RUN**. Instruction text and route checks do not establish that an LLM follows the rules, and helper checks do not measure semantic completeness, pacing, latency or long-campaign reliability. These changes add no new promise of host compatibility or automatic memory.
+
 ## Same-version maintenance — 13 September 2026
 
 The v0.9.7 maintenance candidate passed the complete unbound developer runner: **477 cases, 467 passed, 10 skipped**, with no failed suites. The **15 standalone distribution tests passed**, including independent GAME validation, exact committed packaging and private-path rejection. The existing published 30-session evidence integrity check also passed; no new campaign was simulated.
@@ -8,7 +18,7 @@ Focused fixtures reject stale save/log origins, empty or mismatched completed re
 
 For 10/20 new source turns, export used **one stable snapshot and one parse per source**, down from 12/22 snapshots in the earlier fixture. Read bytes were 31,588/60,168 versus 379,056/1,323,696. Normal append remains write-only; fetch verifies its selected source; default structural snapshots cover declared campaign text, while `--snapshot-scope workspace` retains complete workspace byte checks. These are measured storage operations, not a promise about model response time.
 
-Earlier test runs retained in development records include a stale documentation assertion after procedure consolidation; it was corrected before the passing unbound run. Existing release tags/assets and published playtest evidence were not rewritten. Current main contains the maintenance changes and VERSION remains 0.9.7.
+Earlier test runs retained in development records include a stale documentation assertion after procedure consolidation; it was corrected before the passing unbound run. Existing release tags/assets and published playtest evidence were not rewritten. At that maintenance boundary, main contained these changes and VERSION remained 0.9.7.
 
 ## v0.9.7 — practical pacing and maintenance, 12 September 2026
 

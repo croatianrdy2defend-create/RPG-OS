@@ -1,8 +1,10 @@
-# Play and share useful findings — v0.9.7 experimental
+# Play and share useful findings — v0.9.8 experimental
 
 Start from [Quick start](../GAME/QUICKSTART.md), or use [Upgrade an existing campaign](../GAME/ADMIN/UPGRADE_V08.md) in a separate copy. Play an actual campaign normally. There is no required scripted trial schedule before playing.
 
 The [real-campaign playtest guide](ADMIN/PLAYTEST_V08.md) explains completed-save model switching, mid-scene handover and optional incident notes. A note such as "the relationship changed after switching models" is enough to start an investigation; preserve the relevant conversation and saved files when possible.
+
+Useful v0.9.8 observations include whether solo people have concrete lives beyond their task, whether group exchanges use specific shared history and directed knowledge, whether offscreen intentions resolve through actual means, and whether opportunities, expertise, failure and quiet enjoyment retain their proper scope. These are questions for observed play, not claims that new behavioral trials passed.
 
 Useful questions emerge through play: do people and nonhuman entities remain recognizable, do machines/collectives use their actual control and information boundaries, can agents cooperate and change for real reasons, do PC interpretations stay separate from private truth, do late details avoid inventing retrofit motives, do choices matter, do consequences survive saving, does play move at an enjoyable pace, and how much correction is necessary?
 

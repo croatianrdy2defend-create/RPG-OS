@@ -1,14 +1,20 @@
-# RPG OS host contract — 0.9.x, revision 1 with local write-only-log addendum
+# RPG OS host contract — 0.9.x, revision 1 with write-only-log and v0.9.8 guidance
 
-## Local write-only-log addendum — 2026-09-13
+## Write-only-log addendum — introduced 2026-09-13, clarified for v0.9.8
 
-The selected v0.9.7 write-only method follows [PLAY_PERSISTENCE](../GAME/ADMIN/PLAY_PERSISTENCE.md). The ordinary persistence action is one append of one or two factual sentences through `TOOLS/play_log.py`. It performs no per-turn persistence reads, owner/hash checks, source matching, cross-examination, delivery confirmation, document patches or readback. Ongoing play uses conversation context; a fresh boot reads compiled records and uncompiled notes once.
+The selected write-only method follows [PLAY_PERSISTENCE](../GAME/ADMIN/PLAY_PERSISTENCE.md). The ordinary persistence action is one compact factual append through `TOOLS/play_log.py`. It performs no per-turn persistence reads, owner/hash checks, source matching, cross-examination, delivery confirmation, document patches or readback. It retains outcomes plus consequential first-established private facts or changes needed for continuity, without repeated profiles or internal reasoning. Ongoing play uses conversation context; a fresh boot reads compiled records and uncompiled notes once.
 
 A note is working material, not a complete transcript, semantic certificate or proof that its accompanying reply was delivered. An anticipated outcome may be written immediately before delivery; interrupted/revised ambiguity is reconciled once at the next ADMIN checkpoint/save using actual available conversation. Original source preserves complete dialogue. A real append failure is reported plainly without blind retry or a fabricated success claim.
 
 ADMIN checkpoints compile actual changes into existing canonical owners in one bounded pass and protect the compiled-log cursor with those writes. Full SAVE retains explicitly labelled original public source where supported and performs selected bounded source review independently of notes. Original OOC is evidence of what was said, not accepted fiction; corrections retain their source references. END SESSION handles feedback and due mechanics. Storage cannot certify interpretation or completeness.
 
 Back up the log, current records, original source and retained recovery/legacy material. The former prepared/confirmed journal remains [legacy ADMIN material](../GAME/ADMIN/LEGACY_INCREMENTAL_SAVE.md) for migration, source retention and compatible saving; it is not the current PLAY protocol. Installation selects no campaign policy. The revision-1 baseline below retains its existing source, authority and protected-publication meanings, subject to this narrowly selected append exception.
+
+## v0.9.8 portrayal and continuity guidance
+
+Concrete personal circumstances, directed relationships and established latent situations remain the GM's responsibility under the accepted agreement. Their existing MODULE/PEOPLE/NOW owners preserve consequential facts; revisable PREP is not an alternative world store. Private knowledge stays scoped to the actor, and a shared history or control channel grants only the information it actually supports. NPC-to-NPC and solo activity need sufficient basis without a whole-cast simulation or PC-directed profiles for every pair.
+
+These refinements add no host service, schema or per-turn audit. The host preserves available records and selected operations; it cannot certify personal depth, causal judgment, agency or semantic continuity. New-campaign setup still proposes short logging and announced 20-reply checkpoints, subject to acceptance and customization. Updating an existing campaign preserves its accepted policies. The revision-1 baseline and historical compatibility vectors below keep their stated evidence scope.
 
 ## 1. Scope
 

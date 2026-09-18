@@ -1264,7 +1264,7 @@ exchanges. Do not infer missing pre-journal evidence or unrecorded tool results.
                  '\nTopics: ' + plan['route_terms'] + '\nNotable:\n- Exact selected public source; declared exclusions and review limits.\n')
         targets['ARCHIVE/' + folder + '/INDEX.md'] = index.encode('utf-8')
         archive_index = (_bytes(root, 'ARCHIVE/INDEX.md') or b'').decode('utf-8')
-        table_rows = list(re.finditer(r'(?m)^\|[^\r\n]+\|[ \t]*$', archive_index))
+        table_rows = list(re.finditer(r'(?m)^\|[^\r\n]+\|[ \t]*(?=\r?$)', archive_index))
         _require(table_rows, 'Missing campaign archive index table')
         row = ('| ' + save_id + ' | close | ' + plan['session_id'] + ' | ' + plan['span'] + ' | ' +
                plan['place'] + ' | ' + plan['route_terms'] + ' | Incremental source; review ' + review['status'] +
