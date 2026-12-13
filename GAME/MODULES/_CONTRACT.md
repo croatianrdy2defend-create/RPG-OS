@@ -1,4 +1,4 @@
-# Module contract — v0.9.8
+# Module contract — v0.9.9
 
 A module supplies a reusable world, selected opening facts, character baseline and reference depth. It does not accept a run agreement or activate prepared material. Establish what the actual opening and accepted structure need; broader lore supplies possibilities without requiring a background cast or situation tracks. Concrete people, ties and circumstances may be authored when relevant, before dependent conduct. Preserve deliberately prepared facts; depth follows the experience, not a cast or event quota.
 

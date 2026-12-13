@@ -37,6 +37,35 @@ For a durable correction or a rewind allowed by Retcon, use the full Save proced
 
 The correction entry identifies scope, the corrected claim or ruling, its authoritative replacement/qualification, and affected source pointers when relevant. Add a compact Relevant records pointer when a fresh GM needs it. Broadly useful rules corrections remain discoverable under CORRECTIONS; do not copy the entire ruling into every record.
 
+### Publish a correction with the write-only log
+
+Use the [full SAVE plan](INCREMENTAL_SAVE.md#full-save-and-bounded-review) for a durable register entry. Stage the correction, affected current records and any public source annotation together. Leave the live register untouched until `close` publishes them. PLAY and CHECKPOINT cannot edit the register.
+
+Merge this fragment into the full plan for a first entry. Replace the example values with the accepted correction, the SHA-256 of the current file bytes and the message ID from the source export.
+
+```json
+{
+  "current_updates": [{
+    "path": "INSTANCE/CORRECTIONS.md",
+    "expected_sha256": "<current file hash>",
+    "edits": [{"before": "none", "after": "### C-rounds\nCounting error in <message ID>. Two rounds elapsed."}]
+  }],
+  "source_dispositions": {
+    "<message ID>": {
+      "status": "superseded",
+      "reason": "The original answer counted three rounds.",
+      "correction_ref": "INSTANCE/CORRECTIONS.md#C-rounds"
+    }
+  }
+}
+```
+
+Only the empty template's `none` may be replaced. For later entries select a unique final span as `before` and repeat it byte for byte in `after`, followed by a blank line, a new unique heading and its ruling. Keep the original line endings. A reference can point directly to an existing unique heading without a register update. Use the literal heading text after `#`.
+
+Annotate only affected messages in the new source interval. For `partly-superseded`, add ordered, nonoverlapping `spans` such as `[{"role":"assistant","start":0,"end":10}]` using zero-based character offsets with an exclusive end in the original `user` or `assistant` text. For older archived evidence, name the original source in the new entry and preserve the archive.
+
+When review is selected, include the register returned in the preview's `affected_owners` and its prior version. Review the proposed entry alongside the original wording, then publish the same plan with the review receipt. An interrupted save uses the same protected `finish` or `restore` operation for the register, affected records, archive and save pointer.
+
 ## Historical evidence
 
 Keep existing evidence intact. A new full-save evidence body may include a clearly labeled accepted record correction naming the original source/heading, whether this is error repair or an authorized rewind, and what is superseded. This is documentary correction evidence, not a new fictional action. Preserve exact unaffected wording and uncertainty. Rejected or lawfully rewound material remains excluded from newly accepted fictional evidence; an old erroneous or superseded archived claim is not made current truth by being retained for provenance. A valid outcome is not marked rejected merely because a rewind was requested but excluded by the agreement.

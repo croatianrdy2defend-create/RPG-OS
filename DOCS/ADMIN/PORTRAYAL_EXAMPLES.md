@@ -125,3 +125,15 @@ The next evening, open a fresh chat with that saved folder:
 > **Player:** I'm relieved the crew is back. I tell her the council sent me, but keep the dispatch sealed until she agrees to take it.
 
 The new GM resumes the pending decision. Saving did not answer the captain, hand over the letter, or consume fictional time. You can stop in the middle of a conversation without surrendering the next choice.
+
+### Compact personal basis
+
+These fictional examples establish personal facts before dependent behavior. They are not a cast, required personality mix or prepared outcome for any campaign. Use the same minimum during setup and ordinary creation of a newly relevant person; expand only when useful.
+
+**An existing celebration group.** A performer is celebrating a first paid booking and hopes the friends who came will enjoy it. One friend is proud and privately attracted to the performer, who does not know; the friend is reluctant to risk their friendship by declaring it. Another is happy for the performer but misses their time together as the performer's social circle grows. That jealousy is the friend's experience, not proof of deliberate exclusion. These directed ties can shape attention, invitations and reactions without a forced confession, argument, mutual attraction or PC involvement.
+
+**A sociable person encountered alone.** A traveler is enjoying a celebration after completing a qualification and likes exchanging music recommendations. Years ago they survived a serious transport accident; they now prefer arranging their own ride home and rarely explain why. Their pleasure tonight is sincere. This private history can inform that boundary without a visible symptom, disclosure, diagnostic label or scene about it. Establish no additional effects merely to explain an earlier gesture or the PC's guess.
+
+**A contented craftsperson.** A craftsperson takes pleasure in repairing neighbors' possessions and teaching an apprentice. They hope to display their work at a fair; today a promised repair comes first. That basis can shape what the craftsperson discusses, offers or postpones. No hidden suffering, conflict or moral flaw is needed to make the person particular; completing the repair and entering the fair remain outcomes to resolve.
+
+Keep such facts with the existing person or shared-situation owner through the selected persistence procedure. They add no temporary fields, personality rolls, separate background simulation or obligation to reveal everything in the first exchange.

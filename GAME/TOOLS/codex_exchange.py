@@ -26,6 +26,10 @@ class DeliveryError(ValueError):
     """Delivery could not be established; preserve the prepared transaction."""
 
 
+class SourceUnavailable(DeliveryError):
+    """The selected conversation is absent from this host."""
+
+
 def _uuid(value, label):
     try:
         if str(uuid.UUID(value)) != value.lower():
@@ -61,7 +65,7 @@ def discover(thread_id, codex_home=None):
     sessions = home / "sessions"
     found = sorted(sessions.glob("*/*/*/rollout-*" + thread_id + "*.jsonl"))
     if not found:
-        raise DeliveryError("No selected-thread rollout found; supply --source explicitly")
+        raise SourceUnavailable("No selected-thread rollout found; supply --source explicitly")
     return found
 
 

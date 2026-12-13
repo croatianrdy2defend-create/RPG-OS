@@ -113,13 +113,13 @@ The player chooses Neri's conduct and inner experience. The GM supplies the keep
 
 Continue this scene through a [save and fresh-chat resume](../GAME/QUICKSTART.md#play-save-and-resume), or follow the [full worked examples in How RPG OS works](MECHANICS.md) to see what supports the dialogue and survives behind it.
 
-**RPG OS v0.9.8 — universal, unbound experimental release**
+**RPG OS v0.9.9 — universal, unbound experimental release**
 
 RPG OS helps an LLM run a persistent solo RPG campaign using ordinary Markdown files as its memory. You play in chat; the GM retrieves references, follows your accepted campaign agreement, and saves the campaign into the workspace.
 
-**New in v0.9.8:** concrete personal circumstances guide individually relevant NPC behavior, including private or solitary activity. Directed relationships and specific shared history support connected group scenes; knowledge and feelings need not be mutual. The GM draws on lore to establish relevant circumstances before dependent conduct, then resolves independent activity through actual time, means and rules. Accepted developments shape later social life and scenes; no prewritten background roster or incident quota is required. Meaningful opportunities can end, expertise supports routine professional execution, and both failure consequences and quiet enjoyment have room. Existing owners retain consequential facts while genuinely open details remain authorable. The selected short log records concise outcomes and necessary new private facts without repeated per-turn audits. See [v0.9.8 release notes and limits](releases/V0.9.8_CHANGES.md).
+**The Game Master Update** shortens the core and separates the player’s meaningful decisions from routine execution. What someone remembers about a shared experience can matter as much as a formal appointment. The GM keeps track of what changed, preserves applicable rolls and hidden facts, and can let people pursue interests of their own. [Read about v0.9.9](releases/V0.9.9_CHANGES.md).
 
-**Retained from v0.9.7:** new campaigns propose short write-only PLAY logging and announced checkpoints every 20 completed PLAY replies. Either can be declined or customized. Existing campaigns keep their accepted choices; a log note does not replace a verified save.
+**Retained from v0.9.7:** compatible new campaigns propose short write-only PLAY logging and announced checkpoints every 20 completed PLAY replies. Either can be declined or customized. Existing campaigns keep their accepted choices; a log note does not replace a verified save.
 
 **Retained from v0.9.6:** optional tiered save review connects all saving routes without making checkpoints heavyweight. Full saves can use the existing source-first audit; checkpoints stay lightweight under the recommended opt-in policy, with explicit every-save source review available. Separate saved, archived and reviewed boundaries plus exact-file readback expose scope and stale approvals. This is stronger save plumbing, not an infallible model reviewer. See [v0.9.6 release notes](releases/V0.9.6_CHANGES.md) and [the shared saving procedure](../GAME/ADMIN/CLOSE_CONTRACT.md).
 
@@ -143,7 +143,7 @@ RPG OS helps an LLM run a persistent solo RPG campaign using ordinary Markdown f
 </td></tr>
 </table>
 
-[Get v0.9.8](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8-r2) · [Quick start](../GAME/QUICKSTART.md) · [Installation](../GAME/INSTALLATION.md) · [Everyday commands](../GAME/COMMANDS.md) · [Release notes](releases/V0.9.8_CHANGES.md) · [Verification](VERIFICATION.md) · [Published playtest](#published-playtest-30-sessions-findings-and-transcripts)
+[Get v0.9.9](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.9) · [Quick start](../GAME/QUICKSTART.md) · [Installation](../GAME/INSTALLATION.md) · [Everyday commands](../GAME/COMMANDS.md) · [Release notes](releases/V0.9.9_CHANGES.md) · [Verification](VERIFICATION.md) · [Published playtest](#published-playtest-30-sessions-findings-and-transcripts)
 
 **v0.9.0 added:** optional tools for exact source passages, scoped full-text search, immutable transcript capture, selected before/after save snapshots and citation checks. A separate model or human can reconcile prior canon, session evidence and the resulting save. The code verifies bytes and report evidence; semantic judgments remain fallible. Later releases preserve those tools and refine independent-agent establishment and persistence. See [the illustrated workflow](MECHANICS.md#exact-retrieval-and-evidence-audits) and [v0.9.0 release notes](releases/V0.9.0_CHANGES.md).
 
@@ -181,7 +181,7 @@ New-campaign setup proposes announced checkpoints every **20 completed PLAY repl
 
 After the next completed play response, the GM briefly enters the existing protected CHECKPOINT procedure and reports the result. No fictional time passes, no unanswered PC choice is resolved, and no new archive evidence is created. Recovery or active handover blocks execution. Delay, resume, disable and manual save are ordinary requests; full SAVE always remains a full save. Nothing runs while the chat is idle.
 
-**Save first, switch second.** Do not change model/reasoning strength before the outgoing context saves. A checkpoint protects current state only: use full CLOSE or the actual scene handover before discarding dialogue/source access, and have the next GM reload the authoritative files. Neither readback nor a context percentage guarantees hidden-memory completeness or host switching behavior. The [autosave procedure](../GAME/ADMIN/AUTOSAVE.md) and [behavioral cases](ADMIN/TEST_AUTOSAVE.md) state the limits. Installing v0.9.8 does not enable autosave in a separately stored campaign.
+**Save first, switch second.** Do not change model/reasoning strength before the outgoing context saves. A checkpoint protects current state only: use full CLOSE or the actual scene handover before discarding dialogue/source access, and have the next GM reload the authoritative files. Neither readback nor a context percentage guarantees hidden-memory completeness or host switching behavior. The [autosave procedure](../GAME/ADMIN/AUTOSAVE.md) and [behavioral cases](ADMIN/TEST_AUTOSAVE.md) state the limits. Installing v0.9.9 does not enable autosave in a separately stored campaign.
 
 ## Independent agent state
 
@@ -274,6 +274,6 @@ The v0.9.0 source-access and audit design also draws lessons from [Claude Corpus
 
 ## Save review without making every checkpoint heavyweight
 
-The shared save-review policy introduced in v0.9.6 remains available in v0.9.8. Recommended `tiered` keeps checkpoints lightweight and uses the existing conversation-backed review at full saves and session ends. Explicit `every-save` extends that more expensive review to checkpoints. Installation alone enables neither policy. State saved through, history archived through and review covered through remain separate; successful saving is not a guarantee that everything was semantically checked.
+The shared save-review policy introduced in v0.9.6 remains available in v0.9.9. Recommended `tiered` keeps checkpoints lightweight and uses the existing conversation-backed review at full saves and session ends. Explicit `every-save` extends that more expensive review to checkpoints. Installation alone enables neither policy. State saved through, history archived through and review covered through remain separate; successful saving is not a guarantee that everything was semantically checked.
 
 This is improved save plumbing, not an infallible AI reviewer. Source-first checking already existed; the new connections and byte/source binding do not remove same-model blind spots or establish source coherence. Missing transcript access, incomplete review and source contradictions stay explicit. No engine rules or existing campaign history are rewritten. See [release notes](releases/V0.9.6_CHANGES.md) and [the shared saving procedure](../GAME/ADMIN/CLOSE_CONTRACT.md).

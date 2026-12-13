@@ -38,7 +38,15 @@ The compatible Codex helper obtains remaining original public source at SAVE. It
 
 Keep original logs/source and recovery material in backups. Report append failures without a turn-level retry loop. Compatible program maintenance may preserve pending bytes; a protocol migration must reconcile outstanding state/source first.
 
-At a new PLAY task, initialize only a never-initialized bound campaign through LOAD. For an existing binding, use ADMIN `rebind --conversation-id <actual-new-task-UUID> --expected-base <current-save-id>` after old progress/source is saved. It establishes the new conversation-start boundary; no per-turn rebinding occurs. An unplayed fresh bind needs no invented SAVE. If a restored campaign’s old host source is unavailable, rebind requires a verified local full-save boundary and no pending notes; retain its returned `source_limit` about unavailable later messages.
+## Transfer to a new PLAY task
+
+Initialize once through LOAD. For an existing binding, pause the old task and run `python -X utf8 -B TOOLS/persistence.py --root . rebind --conversation-id <actual-new-task-UUID> --expected-base <current-save-id>` after saving outstanding progress and source. An unplayed fresh bind needs no SAVE. If the restored campaign lacks the old host source, retain the returned `source_limit`. That route requires a verified local full save and no pending notes.
+
+A full SAVE can finish before its own reply appears in the source. When `close` returns `confirmation_text`, use it verbatim if it covers the actual result and limitations. Always disclose any additional material limits.
+
+If rebind reports outstanding conversation, run `python -X utf8 -B TOOLS/play_log.py --root . export-source`. Inspect the full request, reply and source IDs. Only one text command (`SAVE`, `CLOSE`, `Save now` or `Save the campaign`, ignoring case and outer whitespace) and one exact administrative reply qualify. The reply must match the generated report, `Game saved`, `Game saved.` or `Game saved. No fictional time elapsed.` Older saves without a recorded request require the local archive anchor for that save and one of the three short replies.
+
+Only after verifying that exchange, repeat rebind with `--ack-save-confirmation <save_confirmation_sha256>` from the export. The helper rechecks the exact source, retains the receipt under `EVIDENCE/save-confirmations/` and returns its path. This leaves the reviewed archive intact. If the digest is absent, source changed, or any play, feedback, correction or other OOC remains, reconcile and archive it before transfer. Never acknowledge a mixed turn. For a closing session with feedback or any other substantive tail, preserve it in a subsequent standalone SAVE on the outgoing host before switching. Use its exact confirmation when sufficient.
 
 ## Retained legacy procedure
 

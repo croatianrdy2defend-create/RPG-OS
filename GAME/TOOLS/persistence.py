@@ -24,6 +24,7 @@ INTENT = 'INSTANCE/JOURNAL/PREPARE_INTENT.json'
 ACTIVE = 'RECOVERY/ACTIVE.md'
 CURRENT = 'INSTANCE/CURRENT_SAVE.md'
 CONTRACT = 'INSTANCE/CAMPAIGN_CONTRACT.md'
+CORRECTIONS = 'INSTANCE/CORRECTIONS.md'
 IMMUTABLE = ('engine', 'module', 'pc_record', 'campaign_id', 'save_id', 'save_rev',
              'save_parent', 'commit_kind', 'archive_ref', 'evidence_through',
              'journal_through', 'journal_archive_through', 'journal_stream',
@@ -274,6 +275,11 @@ def _allowed(relative):
                          'INSTANCE/CAST_STATUS.md', 'INSTANCE/PREP.md') or
             any(relative.startswith(p) and relative.endswith('.md') for p in
                 ('INSTANCE/CHAR/', 'INSTANCE/PEOPLE/', 'INSTANCE/NOW/', 'INSTANCE/KNOWN/')))
+
+
+def _save_owner(relative):
+    """Full SAVE review and recovery also cover the protected correction register."""
+    return relative == CORRECTIONS or _allowed(relative)
 
 
 def _effective(root, head, fields):
@@ -707,14 +713,15 @@ def recover_prepare(root):
         return _recover_prepare_unlocked(root)
 
 
-def rebind(root, conversation_id, expected_base):
+def rebind(root, conversation_id, expected_base, ack_save_confirmation=None):
     """After authorized protected maintenance/transfer; never absorbs pending changes."""
     with _lock(root):
-        source_limit = None
+        source_limit = confirmation = None
         _idle(root)
         _require(_bytes(root, INTENT) is None, 'Recover interrupted preparation before rebind')
         head = _load_json(root, HEAD)
-        fields = _fields(_bytes(root, CURRENT) or b'')
+        current = _bytes(root, CURRENT) or b''
+        fields = _fields(current)
         _require(head['pending'] is None and head['base_save_id'] == expected_base,
                  'Pending exchange or stale rebind request')
         _require(fields.get('campaign_id') == head['campaign_id'] and
@@ -730,6 +737,13 @@ def rebind(root, conversation_id, expected_base):
         _require(selected_log == _log_mode(head), 'Recording-mode changes require explicit journal migration')
         _require(selected_log or 'incremental persistence: enabled' in contract,
                  'Enabled policy required; use ordinary mode when explicitly disabled')
+        if ack_save_confirmation is not None:
+            _require(_log_mode(head) and conversation_id != head['conversation_id'] and
+                     fields.get('commit_kind') == 'close' and
+                     fields.get('save_id') == fields.get('evidence_through') == expected_base and
+                     expected_base in head.get('published_save_ids', []) and
+                     isinstance(ack_save_confirmation, str) and re.fullmatch('[a-f0-9]{64}', ack_save_confirmation),
+                     'A confirmation requires a full SAVE, a different conversation and the inspected source digest')
         if _log_mode(head):
             _require(_log_snapshot(root)['note_count'] == 0,
                      'Compile the complete session log before maintenance or transfer')
@@ -740,29 +754,54 @@ def rebind(root, conversation_id, expected_base):
                 fresh_bind = (fields.get('commit_kind') == 'bind' and not head['seq'] and
                               not head.get('public_source_floor') and _log_snapshot(root)['through'] == 0)
                 if not fresh_bind:
+                    import codex_exchange
                     try:
                         remaining = _play_log_module().export_source(root)
-                    except (OSError, ValueError) as exc:
+                    except (FileNotFoundError, codex_exchange.SourceUnavailable) as exc:
                         import play_log
+                        _require(ack_save_confirmation is None, 'The inspected SAVE confirmation is unavailable')
                         _require(fields.get('commit_kind') == 'close' and head.get('public_source_floor') and
                                  play_log._local_floor(Path(root), head, head['public_source_floor']),
                                  'Unavailable old source requires a verified local full-SAVE boundary')
                         source_limit = ('Resumed from the verified local full SAVE. Later old-host messages were unavailable; '
                                         'their absence or acceptance was not checked. ' + str(exc))
                         remaining = None
-                    _require(remaining is None or not remaining['receipts'],
-                             'Archive the remaining old conversation before rebind')
+                    except (OSError, ValueError) as exc:
+                        raise PersistenceError('Reconcile the old conversation before transfer. ' + str(exc)) from exc
+                    if remaining is not None:
+                        _require(not remaining.get('unfinished'), 'Resolve the unfinished old turn before transfer')
+                        if ack_save_confirmation is not None:
+                            _require(remaining['conversation_id'] == head['conversation_id'] and
+                                     len(remaining['receipts']) == 1 and
+                                     remaining.get('save_confirmation_sha256') == ack_save_confirmation,
+                                     'No single unchanged SAVE confirmation matches the inspected source')
+                            confirmation = {'schema': 'rpg-save-confirmation-v1', 'save_id': expected_base,
+                                            'campaign_id': head['campaign_id'], 'stream_id': head['stream_id'],
+                                            'acknowledgement_sha256': ack_save_confirmation,
+                                            'receipt': remaining['receipts'][0]}
+                        else:
+                            _require(not remaining['receipts'],
+                                     'Inspect play_log.py export-source and archive outstanding conversation '
+                                     'or acknowledge a verified SAVE confirmation before rebind')
                 head.update(public_source_floor=None, public_source_anchor=None,
-                            public_source_origin='conversation-start')
+                            public_source_origin='conversation-start', save_confirmation=None)
                 if source_limit:
                     head['source_transfer_limit'] = source_limit
             head['source_floor'] = None
         head['conversation_id'] = conversation_id
         head['base_save_id'] = fields['save_id']
         head['contract_sha256'] = _hash(_bytes(root, CONTRACT))
-        _atomic_write(_path(root, HEAD), _json(head))
-        return {'status': 'rebound', 'conversation_id': conversation_id, 'base_save_id': fields['save_id'],
-                'source_limit': source_limit}
+        result = {'status': 'rebound', 'conversation_id': conversation_id, 'base_save_id': fields['save_id'],
+                  'source_limit': source_limit}
+        if confirmation:
+            path = 'EVIDENCE/save-confirmations/' + ack_save_confirmation + '.json'
+            _require(not _path(root, path).exists(), 'SAVE confirmation evidence already exists')
+            _publication(root, {path: _json(confirmation), HEAD: _json(head), CURRENT: current},
+                         'rebind-' + uuid.uuid4().hex)
+            result['save_confirmation'] = path
+        else:
+            _atomic_write(_path(root, HEAD), _json(head))
+        return result
 
 
 def disable(root):
@@ -856,7 +895,7 @@ def _finish_publication(root, record, action):
                  (row['before'] is None) == (row['before_sha256'] is None) and
                  (row['before'] is None or row['before'] == 'before/' + relative),
                  'Malformed recovery preimage/target identity')
-        _require(relative == HEAD or _allowed(relative) or relative.startswith('ARCHIVE/') or
+        _require(relative == HEAD or _save_owner(relative) or relative.startswith('ARCHIVE/') or
                  relative.startswith('EVIDENCE/'), 'Out-of-scope recovery target')
         after = _bytes(root, opdir + '/' + row['after'])
         _require(after is not None and _hash(after) == row['after_sha256'], 'Missing/corrupt retained target')
@@ -909,7 +948,18 @@ def recover(root, action):
         return {'status': 'complete' if action == 'finish' else 'restored'}
 
 
-def _boundary_updates(root, targets, plan):
+def _correction_headings(root, proposed=None):
+    """Use the same Markdown rules for the proposed and previously saved register."""
+    import read_source
+    try:
+        document = (read_source.load_document(Path(root), CORRECTIONS) if proposed is None else
+                    read_source.document_from_bytes(Path(root), CORRECTIONS, proposed))
+    except read_source.SourceError as exc:
+        raise PersistenceError('Cannot read the correction register: ' + str(exc)) from exc
+    return [section['heading'] for section in read_source.list_sections(document)]
+
+
+def _boundary_updates(root, targets, plan, *, allow_corrections=False):
     """Apply one declared set of ADMIN compilation edits before publication metadata."""
     updates = plan.get('current_updates', []) if plan is not None else []
     _require(isinstance(updates, list), 'Boundary current_updates must be a list')
@@ -917,13 +967,15 @@ def _boundary_updates(root, targets, plan):
     for change in updates:
         path = change['path']
         _path(root, path)
-        _require(_allowed(path), 'Unsupported administrative owner; use its protected procedure')
+        _require(_allowed(path) or (allow_corrections and path == CORRECTIONS),
+                 'Unsupported administrative owner; use its protected procedure')
         _require(path.casefold() not in seen and
                  not any(k.casefold() == path.casefold() and k != path for k in targets),
                  'Duplicate or aliased administrative owner update')
         seen.add(path.casefold())
         before = targets[path] if path in targets else _bytes(root, path)
-        _require((_hash(before) if before is not None else None) == change['expected_sha256'],
+        _require('expected_sha256' in change and
+                 (_hash(before) if before is not None else None) == change['expected_sha256'],
                  'Stale session boundary update')
         if before is None:
             _require(isinstance(change.get('content'), str) and 'edits' not in change,
@@ -936,6 +988,22 @@ def _boundary_updates(root, targets, plan):
         if path == CURRENT:
             _require(all(_fields(before).get(k) == _fields(after).get(k) for k in IMMUTABLE),
                      'Boundary update cannot rewrite save identity or log boundaries')
+        if path == CORRECTIONS:
+            # Only the unfilled template marker may be replaced. All earlier entries
+            # retain their exact bytes even when superseded by a later correction.
+            prefix = re.sub(rb'(?m)(^## Rulings and corrections(?:\r?\n)+)none(?:\r?\n)*\Z',
+                            rb'\1', before or b'')
+            added = after[len(prefix):]
+            _require(after.startswith(prefix) and
+                     (not prefix or prefix.endswith((b'\r', b'\n')) or added.startswith((b'\r', b'\n'))) and
+                     re.match(rb'[\r\n]*#{1,6}[ \t]+[^\r\n]+[\r\n]+\s*\S', added),
+                     'A full SAVE may only append a headed correction or replace the empty template marker')
+            # Unrelated historical subheadings may repeat. Never obscure an old
+            # reference or introduce a heading hidden inside an open code fence.
+            entries = _correction_headings(root, added)
+            headings = _correction_headings(root, after)
+            _require(entries and all(name and headings.count(name) == 1 for name in entries),
+                     'New correction headings must be visible and unique')
         if before != after:
             targets[path] = after
 
@@ -958,7 +1026,7 @@ def _compilation_snapshot(root, head, plan):
     return snapshot
 
 
-def _checkpoint_targets(root, head, fields, save_id, plan=None):
+def _checkpoint_targets(root, head, fields, save_id, plan=None, *, full_save=False):
     _require(head['pending'] is None, 'Confirm or explicitly reconcile prepared response before publication')
     _id(save_id)
     _require(save_id != fields['save_id'], 'New save ID required')
@@ -976,7 +1044,7 @@ def _checkpoint_targets(root, head, fields, save_id, plan=None):
         _require(plan.get('save_id', save_id) == save_id, 'Conflicting save ID in compilation plan')
     snapshot = _compilation_snapshot(root, head, plan)
     overlay = _effective(root, head, fields)
-    _boundary_updates(root, overlay, plan)
+    _boundary_updates(root, overlay, plan, allow_corrections=full_save and _log_mode(head))
     current = overlay.get(CURRENT, _bytes(root, CURRENT))
     updates = {'save_id': save_id, 'save_parent': fields['save_id'],
                'save_rev': str(int(fields['save_rev']) + 1), 'commit_kind': 'checkpoint',
@@ -1046,7 +1114,7 @@ def _source_after(receipt, previous):
 def _public_sources(root, head, plan):
     """SAVE-only actual conversation export, never an interpretation of PLAY_LOG."""
     if not _log_mode(head):
-        return [], None, None
+        return [], None, None, None
     gap = plan.get('source_gap')
     _require(gap is None or isinstance(gap, str) and gap.strip(), 'Source gap must state the actual limitation')
     exported = None
@@ -1083,7 +1151,8 @@ def _public_sources(root, head, plan):
     coverage = {'checked_export': exported is not None, 'checked_empty': bool(exported and exported['checked_empty']),
                 'message_count': len(receipts), 'source_gap': gap,
                 'note': 'Actual completed conversation, including possible OOC; delivery is not fictional acceptance.'}
-    return receipts, gap, coverage
+    request = exported.get('pending_save_request') if exported and not gap else None
+    return receipts, gap, coverage, request
 
 
 def _check_close_review(root, targets, source_path, review):
@@ -1108,7 +1177,7 @@ def _check_close_review(root, targets, source_path, review):
              checked['review_covered_through'] is not None and
              checked['review_covered_through']['end_line'] == capture['manifest']['byte_coverage']['source_line_count'],
              'Complete SAVE requires the declared bounded source review through this stopping point')
-    owners = {path for path in targets if _allowed(path)}
+    owners = {path for path in targets if _save_owner(path)}
     _require(owners <= set(checked['matched_paths']), 'Review omits a proposed affected owner')
 
 
@@ -1142,11 +1211,11 @@ exchanges. Do not infer missing pre-journal evidence or unrecorded tool results.
                      'Save ID conflicts with existing publication')
             if _log_mode(head):
                 _require(_log_snapshot(root)['note_count'] == 0, 'Save ID reused after further log progress')
-                remaining, _gap, _coverage = _public_sources(root, head, plan)
+                remaining, _gap, _coverage, _request = _public_sources(root, head, plan)
                 _require(not remaining, 'Save ID reused after further completed conversation')
             return {'status': 'already-published', 'save_id': save_id}
-        targets = _checkpoint_targets(root, head, fields, save_id, plan)
-        public_receipts, source_gap, public_coverage = _public_sources(root, head, plan)
+        targets = _checkpoint_targets(root, head, fields, save_id, plan, full_save=True)
+        public_receipts, source_gap, public_coverage, request = _public_sources(root, head, plan)
         through = int(fields.get('journal_archive_through', '0'))
         anchor = ((fields.get('journal_archive_head'), fields.get('journal_archive_sha256'),
                    fields.get('journal_archive_receipt_sha256')) if through else (None, None, None))
@@ -1216,6 +1285,7 @@ exchanges. Do not infer missing pre-journal evidence or unrecorded tool results.
                 continue
             body += '### Exchange ' + batch['transaction_id'] + '\n\nUser:\n\n'
             body += fenced(user_source) + 'GM:\n\n' + fenced(batch['response'])
+        correction_headings = None
         for receipt in public_receipts:
             user_source = '\n\n'.join(m['text'] for m in receipt['user_messages'])
             body += '### Actual public conversation — ' + receipt['source_ref']['message_id'] + '\n\n'
@@ -1226,11 +1296,11 @@ exchanges. Do not infer missing pre-journal evidence or unrecorded tool results.
                          isinstance(disposition.get('correction_ref'), str) and disposition['correction_ref'].strip(),
                          'Public correction needs status, reason and a direct correction reference')
                 correction = disposition['correction_ref'].split('#', 1)
-                _require(correction[0] == 'INSTANCE/CORRECTIONS.md' and len(correction) == 2 and correction[1],
-                         'Public correction must name an existing unique literal correction heading')
-                import read_source
-                document = read_source.load_document(Path(root), correction[0])
-                _require(sum(section['heading'] == correction[1] for section in read_source.list_sections(document)) == 1,
+                _require(correction[0] == CORRECTIONS and len(correction) == 2 and correction[1],
+                         'Public correction must name a unique literal correction heading')
+                if correction_headings is None:
+                    correction_headings = _correction_headings(root, targets.get(CORRECTIONS))
+                _require(correction_headings.count(correction[1]) == 1,
                          'Public correction heading is absent or ambiguous')
                 if disposition['status'] == 'partly-superseded':
                     spans = disposition.get('spans')
@@ -1297,6 +1367,7 @@ exchanges. Do not infer missing pre-journal evidence or unrecorded tool results.
                         'state_through': head['seq'], 'source_from_exclusive': through,
                         'source_through': head['seq'], 'review': review,
                         'note': 'Reported semantic review; helper verifies bytes, never semantic completeness.'}
+        confirmation = None
         if _log_mode(head):
             review_record['public_source_coverage'] = public_coverage
             review_record['log_compilation'] = {
@@ -1304,6 +1375,18 @@ exchanges. Do not infer missing pre-journal evidence or unrecorded tool results.
                 'prefix_sha256': _fields(current)['play_log_prefix_sha256'],
                 'acknowledgement': plan.get('log_compilation', 'no new uncompiled notes')}
             next_head = json.loads(targets[HEAD])
+            # A request observed before publication is not a completed exchange.
+            next_head['save_confirmation'] = None
+            if request:
+                scope = {'complete': 'The bounded review of the source and affected records is complete.',
+                         'incomplete': 'The source review is incomplete.',
+                         'not-selected': 'No source review was selected.'}
+                count = len(public_receipts)
+                confirmation = (f'Full SAVE `{save_id}` verified. The archive covers {count} new completed '
+                                f'public {"exchange" if count == 1 else "exchanges"} before this request. '
+                                + scope[review['status']] + ' No fictional time elapsed.')
+                next_head['save_confirmation'] = {'save_id': save_id, 'request': request,
+                                                  'report_sha256': _hash(confirmation.encode('utf-8'))}
             if public_receipts:
                 next_head['public_source_floor'] = public_receipts[-1]
                 next_head['public_source_anchor'] = {
@@ -1324,7 +1407,7 @@ exchanges. Do not infer missing pre-journal evidence or unrecorded tool results.
             for path, data in targets.items():
                 _atomic_write(_path(destination, path), data)
             return {'status': 'save-preview', 'directory': str(destination), 'save_id': save_id,
-                    'source': body_path, 'affected_owners': sorted(path for path in targets if _allowed(path)),
+                    'source': body_path, 'affected_owners': sorted(path for path in targets if _save_owner(path)),
                     'review': 'Review this exact source and proposed owners once; close verifies the existing report.'}
         if _log_mode(head) and review['status'] == 'complete':
             try:
@@ -1334,6 +1417,7 @@ exchanges. Do not infer missing pre-journal evidence or unrecorded tool results.
         _publication(root, targets, 'journal-' + save_id)
         return {'status': 'full-save-published', 'save_id': save_id, 'archived_exchanges': len(batches) + len(public_receipts),
                 'review_status': review['status'], 'limitations': review['limitations'],
+                **({'confirmation_text': confirmation} if confirmation else {}),
                 **({'archived_public_messages': len(public_receipts), 'source_gap': source_gap} if _log_mode(head) else {})}
 
 
@@ -1356,6 +1440,8 @@ def parser():
     full = commands.add_parser('close'); full.add_argument('--plan', required=True); full.add_argument('--preview')
     repair = commands.add_parser('recover'); repair.add_argument('--action', choices=('finish', 'restore'), required=True)
     bind = commands.add_parser('rebind'); bind.add_argument('--conversation-id', required=True); bind.add_argument('--expected-base', required=True)
+    bind.add_argument('--ack-save-confirmation', metavar='SHA256',
+                      help='ADMIN inspected the exact final SAVE command and confirmation in export-source')
     return p
 
 
@@ -1380,7 +1466,7 @@ def main():
             _require(save_id, 'Checkpoint requires --save-id or a plan containing save_id')
             result = checkpoint(root, save_id, plan)
         elif args.command == 'close': result = close(root, json.loads(Path(args.plan).read_bytes()), args.preview)
-        elif args.command == 'rebind': result = rebind(root, args.conversation_id, args.expected_base)
+        elif args.command == 'rebind': result = rebind(root, args.conversation_id, args.expected_base, args.ack_save_confirmation)
         else: result = recover(root, args.action)
         print(json.dumps(result, ensure_ascii=True))
         return 0

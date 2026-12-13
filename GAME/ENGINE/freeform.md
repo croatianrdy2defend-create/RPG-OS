@@ -5,7 +5,7 @@ temperature: selective
 character_build_support: no-mechanical-sheet
 ---
 
-# ENGINE — Freeform v0.9.8
+# ENGINE — Freeform v0.9.9
 
 Use only when the operator selects it, within [LAW's operating cycle](../OS/LAW.md#prime-directive--every-play-response). There is no formal attribute list, hidden stat block, or compulsory dice system.
 

@@ -30,13 +30,13 @@ you cannot save changes.
 
 What it can do directly depends on the app's browser, file and terminal access. It may prepare the files itself or guide you through downloading them and attaching the folder. [More about agent-assisted installation](DOCS/BEGINNER_GUIDE.md#ask-your-ai-agent-to-help-with-installation). The manual walkthrough below remains available.
 
-### [Download RPG OS v0.9.8 — game files only](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8-r2/RPG_OS_v0.9.8_Game.zip)
+### [Download RPG OS v0.9.9 — game files only](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.9/RPG_OS_v0.9.9_Game.zip)
 
-This is the current **game-only**, universal and unbound **v0.9.8** kit, distribution revision **r2**. It contains the playable RPG OS files with no preset world, character or campaign history; repository documentation, playtest archives and developer tooling stay outside the download. RPG OS is free to download; your AI application's access requirements and usage costs are separate.
+This is the current **game-only**, universal and unbound **v0.9.9** kit. It contains the playable RPG OS files with no preset world, character or campaign history; repository documentation, playtest archives and developer tooling stay outside the download. RPG OS is free to download; your AI application's access requirements and usage costs are separate.
 
 ### 1. Download and extract
 
-Download the ZIP above. On Windows, right-click it and choose **Extract All**; on macOS, double-click it. Put the extracted **RPG_OS_v0.9.8** folder somewhere you can find again, such as Documents. Open that folder, where **OS**, **ADMIN**, **INSTANCE** and **MODULES** appear together. That is your campaign folder. Keep the whole folder together and use a separate copy for each campaign.
+Download the ZIP above. On Windows, right-click it and choose **Extract All**; on macOS, double-click it. Put the extracted **RPG_OS_v0.9.9** folder somewhere you can find again, such as Documents. Open that folder, where **OS**, **ADMIN**, **INSTANCE** and **MODULES** appear together. That is your campaign folder. Keep the whole folder together and use a separate copy for each campaign.
 
 ### 2. Open that folder in an AI application
 
@@ -63,7 +63,11 @@ Describe what your character says or tries: “I ask what happened,” “I look
 
 ### 5. Save, stop and come back
 
-To save while continuing, say **“Save the campaign”** or **SAVE**. To finish playing, say **END SESSION SAVE** (or **“End the session, take my feedback, and save the campaign.”**). The GM stops play, waits for your feedback or explicit skip, incorporates permitted adjustments for next time, then saves automatically; no second SAVE command is needed. If you need it to save immediately without waiting for feedback, say so. Wait for confirmation that the files were written and checked before closing the chat. New campaigns default to a brief write-only PLAY note after each completed play response and an announced CHECKPOINT every 20 completed PLAY replies. You can disable or customize either during setup or recalibration. A note does not replace a verified save.
+To save while continuing, say **“Save the campaign”** or **SAVE**. To finish playing, say **END SESSION SAVE** (or **“End the session, take my feedback, and save the campaign.”**). The GM stops play, waits for your feedback or explicit skip, incorporates permitted adjustments for next time, then saves automatically. If you need it to save immediately without waiting for feedback, say so. Wait for confirmation that the files were written and checked before closing the chat.
+
+**Moving to a new chat with write-only logging enabled?** Keep the outgoing chat available. When the closing exchange includes feedback, a skip or other information, send a standalone **SAVE** there to capture it before [transferring](GAME/ADMIN/INCREMENTAL_SAVE.md#transfer-to-a-new-play-task). Wait for the GM to verify the transfer.
+
+On compatible hosts new campaigns propose a brief write-only PLAY note after each completed play response and an announced CHECKPOINT every 20 completed PLAY replies. You can disable or customize either during setup or recalibration. A note does not replace a verified save.
 
 Next time, open the **same updated campaign folder**, start a new chat in its project and paste:
 
@@ -77,9 +81,9 @@ Keep only one chat actively playing a campaign. After a verified save, copy the 
 
 **Stuck? [Read the step-by-step guide and troubleshooting](DOCS/BEGINNER_GUIDE.md).** If asking for help, mention your AI app, model, the step you reached and the exact error or response.
 
-[Browse game files](GAME/README.md) · [Quick start](GAME/QUICKSTART.md) · [Installation](GAME/INSTALLATION.md) · [Game-only release and checksums](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8-r2)
+[Browse game files](GAME/README.md) · [Quick start](GAME/QUICKSTART.md) · [Installation](GAME/INSTALLATION.md) · [Game-only release and checksums](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.9)
 
-> GitHub's green **Code → Download ZIP** downloads the whole development repository. Players normally want the [current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8-r2/RPG_OS_v0.9.8_Game.zip) instead. Earlier releases retain their original tags and assets.
+> GitHub's green **Code → Download ZIP** downloads the whole development repository. Players normally want the [current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.9/RPG_OS_v0.9.9_Game.zip) instead. Earlier releases retain their original tags and assets.
 
 ## Three separate places
 
@@ -102,7 +106,9 @@ The report covers successes, failures, deliberately corrupted saves, conversatio
 
 [Why I built RPG OS](DOCS/OVERVIEW.md) · [Architecture](DOCS/ARCHITECTURE.md) · [How the mechanics work](DOCS/MECHANICS.md) · [Host compatibility](DOCS/HOST_CONTRACT.md) · [Verification](DOCS/VERIFICATION.md)
 
-**Current software: v0.9.8.** This release grounds NPC behavior in concrete personal lives and relationships, develops connected situations beyond the PC's immediate task, and preserves meaningful opportunities, routine expertise and quiet enjoyment. Lore guides contextual creation; established developments shape later conversations, social life and opportunities. Consequential facts survive saves while genuinely open details remain authorable. The short write-only log and announced 20-reply checkpoint proposal for new campaigns remain. [Release changes and limits](DOCS/releases/V0.9.8_CHANGES.md) · [Game-only distribution](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8-r2) · [Package contents and checks](DOCS/DISTRIBUTION.md).
+**Current release · v0.9.9 · The Game Master Update**
+
+The GM can let a conversation carry on around you, show you the article you chose to read and let a character’s expertise handle routine work. You decide what to do when the approach or consequences matter. Shorter instructions and change notes leave more room for play. The update also repairs two save and transfer cases. [Release notes](DOCS/releases/V0.9.9_CHANGES.md) · [Verification and limits](DOCS/VERIFICATION.md) · [Package contents](DOCS/DISTRIBUTION.md).
 
 For an existing campaign, keep a complete backup and use the [protected upgrade procedure](GAME/ADMIN/UPGRADE_V08.md). Never overwrite live campaign records with blank installation templates.
 

@@ -1,5 +1,6 @@
 """ADMIN compilation/source boundaries for write-only PLAY logs; isolated fixtures."""
 import json
+import os
 import shutil
 from pathlib import Path
 import subprocess
@@ -220,7 +221,7 @@ class LogPersistenceTests(unittest.TestCase):
         with self.assertRaises(p.PersistenceError):  # Same prefix, different consumed origin.
             p.checkpoint(self.root, 'fixture-s0003', stale)
 
-    def reviewed_plan(self, prior_selected=()):
+    def reviewed_plan(self, prior_selected=(), **updates):
         """Existing evidence workflow with synthetic declared judgments, not a model test."""
         support = tempfile.TemporaryDirectory(prefix='rpg-review-support-')
         self.addCleanup(support.cleanup)
@@ -228,6 +229,7 @@ class LogPersistenceTests(unittest.TestCase):
         plan = self.plan(current_updates=[self.cash_update()], review={
             'status':'complete', 'scope':'All changed owners and the available interval.',
             'limitations':'Synthetic declared judgment; semantic understanding is not tested.'})
+        plan.update(updates)
         result = p.close(self.root, plan, support/'proposal')
         source = support/'proposal'/result['source']
         capture = evidence.import_capture(source, support/'capture')
@@ -325,6 +327,262 @@ class LogPersistenceTests(unittest.TestCase):
         self.assertIsNone(head['public_source_floor'])
         self.assertEqual(head['public_source_origin'], 'conversation-start')
         self.assertTrue(log.export_source(self.root, sources=[])['checked_empty'])
+
+    def save_with_confirmation(self, command='SAVE', reply='Game saved. No fictional time elapsed.',
+                               save='fixture-s0002', thread=THREAD):
+        turn = exchange('44444444-4444-4444-8444-444444444444', reply)
+        for row in turn:
+            if row['payload']['type'] == 'item_completed':
+                row['payload']['thread_id'] = thread
+        turn[1]['payload']['item']['content'][0]['text'] = command
+        turn[-1]['timestamp'] = '2026-09-13T10:02:00.000Z'
+        self.rows.extend(turn[:-2])
+        self.write_source()
+        published = p.close(self.root, self.plan(save))
+        if reply is None:
+            turn[-2]['payload']['item']['content'][0]['text'] = published['confirmation_text']
+        self.rows.extend(turn[-2:])
+        self.write_source()
+        return self.backend.export_source(self.root)
+
+    def test_rebind_preserves_inspected_confirmation_across_two_transfers(self):
+        self.next_source()
+        first = self.save_with_confirmation()
+        self.assertEqual(len(first['receipts']), 1)
+        ack = first['save_confirmation_sha256']
+        head = (self.root/p.HEAD).read_bytes()
+        archive = self.root/'ARCHIVE/sessions/fixture-s0002/01_record.md'
+        archived = archive.read_bytes()
+        self.assertNotIn(b'Game saved.', archived)
+        for token in (None, '', '0' * 64):
+            with self.assertRaises(p.PersistenceError):
+                p.rebind(self.root, NEXT, 'fixture-s0002', token)
+        with self.assertRaises(p.PersistenceError):
+            p.rebind(self.root, THREAD, 'fixture-s0002', ack)
+        with self.assertRaises(p.PersistenceError):
+            p.rebind(self.root, NEXT, 'fixture-s0001', ack)
+        self.assertEqual((self.root/p.HEAD).read_bytes(), head)
+        rebound = p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+        evidence = self.root/rebound['save_confirmation']
+        self.assertEqual(json.loads(evidence.read_bytes())['receipt'], first['receipts'][0])
+        self.assertEqual(archive.read_bytes(), archived)
+        self.assertNotIn(b'PRIVATE_REASONING_SENTINEL', evidence.read_bytes())
+        self.rows = [{'type': 'session_meta', 'payload': {'id': NEXT}}]
+        self.source = self.root/'second.jsonl'
+        second = self.save_with_confirmation(command='CLOSE', reply=None, save='fixture-s0003', thread=NEXT)
+        self.assertIn('fixture-s0003', second['receipts'][0]['assistant_text'])
+        self.assertIn('incomplete', second['receipts'][0]['assistant_text'])
+        with self.assertRaises(p.PersistenceError):
+            p.rebind(self.root, THREAD, 'fixture-s0003', ack)
+        rebound = p.rebind(self.root, THREAD, 'fixture-s0003', second['save_confirmation_sha256'])
+        self.assertNotEqual(evidence, self.root/rebound['save_confirmation'])
+        self.assertEqual(json.loads(evidence.read_bytes())['receipt'], first['receipts'][0])
+        self.assertEqual(log.snapshot(self.root)['note_count'], 0)
+
+    def test_rebind_legacy_short_confirmation_cli_requires_valid_inspected_export(self):
+        self.next_source()
+        p.close(self.root, self.plan())
+        head = json.loads((self.root/p.HEAD).read_bytes())
+        head.pop('save_confirmation')
+        (self.root/p.HEAD).write_bytes(p._json(head))
+        self.rows.extend(exchange('44444444-4444-4444-8444-444444444444', 'Game saved.'))
+        self.rows[-5]['payload']['item']['content'][0]['text'] = 'Save the campaign'
+        self.rows[-1]['timestamp'] = '2026-09-13T10:02:00.000Z'
+        self.source = self.root/'sessions/2026/09/13'/('rollout-test-' + THREAD + '.jsonl')
+        self.source.parent.mkdir(parents=True)
+        self.write_source()
+        def cli(script, *args):
+            result = subprocess.run([sys.executable, '-X', 'utf8', '-B', script, '--root', self.root, *args],
+                                    capture_output=True, text=True, env=dict(os.environ, CODEX_HOME=str(self.root)))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            return json.loads(result.stdout)
+        inspected = cli(log.__file__, 'export-source')
+        result = cli(p.__file__, 'rebind', '--conversation-id', NEXT, '--expected-base', 'fixture-s0002',
+                     '--ack-save-confirmation', inspected['save_confirmation_sha256'])
+        self.assertEqual(json.loads((self.root/result['save_confirmation']).read_bytes())['receipt'],
+                         inspected['receipts'][0])
+
+    def test_rebind_rejects_mixed_content_and_changed_or_missing_confirmation(self):
+        self.next_source()
+        ack = self.save_with_confirmation()['save_confirmation_sha256']
+        before = (self.root/p.HEAD).read_bytes()
+        for index, replacement in ((-5, 'SAVE and I leave the inn.'), (-5, 'CLOSE'),
+                                   (-5, 'Please slow down next session.'), (-2, 'Game saved. I leave.'),
+                                   (-2, 'Game saved.')):
+            content = self.rows[index]['payload']['item']['content'][0]
+            original = content['text']
+            content['text'] = replacement
+            self.write_source()
+            if replacement != 'Game saved.':
+                self.assertNotIn('save_confirmation_sha256', self.backend.export_source(self.root))
+            with self.assertRaises(p.PersistenceError):
+                p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+            content['text'] = original
+        self.rows.insert(-2, self.rows[-5])
+        self.write_source()
+        self.assertNotIn('save_confirmation_sha256', self.backend.export_source(self.root))
+        with self.assertRaises(p.PersistenceError):
+            p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+        self.source.write_bytes(b'{"broken":')
+        for token in (ack, None):
+            with self.assertRaises(p.PersistenceError):
+                p.rebind(self.root, NEXT, 'fixture-s0002', token)
+        self.source.rename(self.source.with_suffix('.moved'))
+        with self.assertRaises(p.PersistenceError):
+            p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+        self.assertEqual((self.root/p.HEAD).read_bytes(), before)
+
+    def test_rebind_cannot_acknowledge_later_feedback_unfinished_play_or_notes(self):
+        self.next_source()
+        ack = self.save_with_confirmation()['save_confirmation_sha256']
+        before = (self.root/p.HEAD).read_bytes()
+        later = exchange('55555555-5555-4555-8555-555555555555', 'Game saved.')
+        later[1]['payload']['item']['content'][0]['text'] = 'Feedback about pacing.'
+        later[-1]['timestamp'] = '2026-09-13T10:03:00.000Z'
+        aborted = later[:2] + [{'type':'event_msg', 'payload':{
+            'type':'turn_aborted', 'turn_id':later[0]['payload']['turn_id']}}]
+        for rows in (later, later[:2], aborted):
+            self.rows.extend(rows)
+            self.write_source()
+            self.assertNotIn('save_confirmation_sha256', self.backend.export_source(self.root))
+            with self.assertRaises(p.PersistenceError):
+                p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+            del self.rows[-len(rows):]
+        later[-1]['timestamp'] = '2026-09-13T10:01:00.000Z'
+        self.rows.extend(later)
+        self.write_source()
+        with self.assertRaises(p.PersistenceError):
+            p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+        del self.rows[-len(later):]
+        self.write_source()
+        log.append(self.root, 'A later development.')
+        with self.assertRaises(p.PersistenceError):
+            p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+        self.assertEqual((self.root/p.HEAD).read_bytes(), before)
+
+    def test_empty_abort_cannot_mask_aborted_feedback_during_transfer(self):
+        self.next_source()
+        ack = self.save_with_confirmation()['save_confirmation_sha256']
+        before = (self.root/p.HEAD).read_bytes()
+        feedback = exchange('55555555-5555-4555-8555-555555555555', 'Unused.')
+        feedback[1]['payload']['item']['content'][0]['text'] = 'Please keep the rehearsal.'
+        blank = exchange('66666666-6666-4666-8666-666666666666', 'Unused.')
+        for part in (feedback[:2], blank[:1]):
+            self.rows.extend(part + [{'type':'event_msg', 'payload':{
+                'type':'turn_aborted', 'turn_id':part[0]['payload']['turn_id']}}])
+        self.write_source()
+        self.assertNotIn('save_confirmation_sha256', self.backend.export_source(self.root))
+        with self.assertRaises(p.PersistenceError):
+            p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+        self.assertEqual((self.root/p.HEAD).read_bytes(), before)
+
+    def test_rebind_interruption_restores_evidence_and_binding_together(self):
+        self.next_source()
+        ack = self.save_with_confirmation()['save_confirmation_sha256']
+        head = (self.root/p.HEAD).read_bytes()
+        original = p._publish_write
+        def interrupted(path, data):
+            if path == self.root/p.HEAD:
+                raise OSError('Interrupted transfer')
+            original(path, data)
+        with mock.patch.object(p, '_publish_write', side_effect=interrupted):
+            with self.assertRaises(OSError):
+                p.rebind(self.root, NEXT, 'fixture-s0002', ack)
+        p.recover(self.root, 'restore')
+        self.assertEqual((self.root/p.HEAD).read_bytes(), head)
+        self.assertFalse((self.root/'EVIDENCE/save-confirmations').exists())
+        self.assertEqual(p.rebind(self.root, NEXT, 'fixture-s0002', ack)['status'], 'rebound')
+
+    def correction_disposition(self):
+        self.next_source('Original mistaken balance of 89.')
+        message = log.export_source(self.root, sources=[self.source])['receipts'][0]['source_ref']['message_id']
+        return {message: {'status': 'partly-superseded', 'reason': 'Only the balance is corrected.',
+                          'correction_ref': p.CORRECTIONS + '#C-balance',
+                          'spans': [{'role': 'assistant', 'start': 29, 'end': 31}]}}
+
+    def test_close_reviews_proposed_correction_and_recovery_finishes_exact_bytes(self):
+        register = self.root/p.CORRECTIONS
+        prior = '## C-older\r\n### Scope\r\nOne.\r\n## C-prior\r\n### Scope\r\nČuvaj.\r\n'.encode('utf-8')
+        register.write_bytes(prior)
+        addition = '\r\n## C-balance\r\nCorrected balance is 88.\r\n'
+        edit = {'before': 'Čuvaj.\r\n', 'after': 'Čuvaj.\r\n' + addition}
+        update = {'path': p.CORRECTIONS, 'expected_sha256': digest(prior), 'edits': [edit]}
+        plan, support = self.reviewed_plan(current_updates=[self.cash_update(), update],
+                                           source_dispositions=self.correction_disposition())
+        proposal = support/'proposal'
+        self.assertEqual(register.read_bytes(), prior)
+        self.assertEqual((proposal/p.CORRECTIONS).read_bytes(), prior + addition.encode('utf-8'))
+        edit['after'] += 'Changed after review.\r\n'
+        with self.assertRaisesRegex(p.PersistenceError, 'differs from reviewed version'):
+            p.close(self.root, plan)
+        self.assertEqual(register.read_bytes(), prior)
+        self.assertFalse((self.root/p.ACTIVE).exists())
+        edit['after'] = edit['before'] + addition
+        original = p._publish_write
+        def interrupted(path, data):
+            if path == self.root/p.CURRENT:
+                raise OSError('Synthetic interruption before the save pointer')
+            original(path, data)
+        with mock.patch.object(p, '_publish_write', side_effect=interrupted), self.assertRaises(OSError):
+            p.close(self.root, plan)
+        p.recover(self.root, 'finish')
+        archive = 'ARCHIVE/sessions/fixture-s0002/01_record.md'
+        for path in (p.CURRENT, p.CORRECTIONS, 'INSTANCE/CHAR/PC.md', archive):
+            self.assertEqual((self.root/path).read_bytes(), (proposal/path).read_bytes())
+        text = (self.root/archive).read_text(encoding='utf-8')
+        self.assertIn('Original mistaken balance of 89.', text)
+        self.assertIn(p.CORRECTIONS + '#C-balance', text)
+
+    def test_first_correction_is_full_save_only_and_restore_preserves_template(self):
+        register = self.root/p.CORRECTIONS
+        prior = b'# CORRECTIONS\n\n## Rulings and corrections\n\nnone\n'
+        register.write_bytes(prior)
+        update = {'path': p.CORRECTIONS, 'expected_sha256': digest(prior),
+                  'edits': [{'before': 'none', 'after': '### C-balance\nCorrected balance is 88.'}]}
+        plan = self.plan(current_updates=[update], source_dispositions=self.correction_disposition())
+        self.assertFalse(p._allowed(p.CORRECTIONS))
+        with self.assertRaisesRegex(p.PersistenceError, 'Unsupported administrative owner'):
+            p.checkpoint(self.root, plan['save_id'], plan)
+        before = (self.root/p.CURRENT).read_bytes()
+        original = p._publish_write
+        def interrupted(path, data):
+            original(path, data)
+            if path == register:
+                raise OSError('Synthetic interruption after correction')
+        with mock.patch.object(p, '_publish_write', side_effect=interrupted), self.assertRaises(OSError):
+            p.close(self.root, plan)
+        self.assertIn(b'### C-balance', register.read_bytes())
+        self.assertEqual((self.root/p.CURRENT).read_bytes(), before)
+        p.recover(self.root, 'restore')
+        self.assertEqual(register.read_bytes(), prior)
+        self.assertEqual((self.root/p.CURRENT).read_bytes(), before)
+        self.assertFalse((self.root/'ARCHIVE/sessions/fixture-s0002').exists())
+
+    def test_correction_plan_rejects_stale_rewritten_ambiguous_or_unresolved_entries(self):
+        register = self.root/p.CORRECTIONS
+        prior = b'## C-prior\nKeep this.\n'
+        register.write_bytes(prior)
+        dispositions = self.correction_disposition()
+        addition = '## C-balance\nCorrected balance is 88.\n'
+        for expected, replacement in (('0'*64, 'Keep this.\n' + addition),
+                                      (digest(prior), 'Rewritten.\n' + addition),
+                                      (digest(prior), 'Keep this.\n' + addition * 2),
+                                      (digest(prior), 'Keep this.\n## C-other\n' + '~~~\n' + addition + '~~~\n')):
+            update = {'path': p.CORRECTIONS, 'expected_sha256': expected,
+                      'edits': [{'before': 'Keep this.\n', 'after': replacement}]}
+            with self.subTest(replacement=replacement), self.assertRaises(p.PersistenceError):
+                p.close(self.root, self.plan(current_updates=[update], source_dispositions=dispositions))
+            self.assertEqual(register.read_bytes(), prior)
+            self.assertFalse((self.root/'RECOVERY/journal-fixture-s0002').exists())
+
+    def test_complete_review_cannot_omit_added_correction_register(self):
+        self.next_source()
+        plan, _ = self.reviewed_plan()
+        plan['current_updates'].append({'path': p.CORRECTIONS, 'expected_sha256': None,
+                                       'content': '## C-first\nAn accepted ruling.\n'})
+        with self.assertRaisesRegex(p.PersistenceError, 'Review omits a proposed affected owner'):
+            p.close(self.root, plan)
+        self.assertFalse((self.root/p.CORRECTIONS).exists())
 
     def test_public_correction_annotation_retains_exact_original(self):
         self.next_source('An original mistaken claim.')

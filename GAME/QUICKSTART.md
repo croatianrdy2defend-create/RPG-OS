@@ -1,10 +1,10 @@
-# Quick start — v0.9.8 experimental
+# Quick start — v0.9.9 experimental
 
-New campaigns default to a [write-only play log](ADMIN/PLAY_PERSISTENCE.md) that appends a compact factual note after each completed PLAY response, plus announced CHECKPOINTs every 20 completed PLAY replies. Fresh boot reads compiled state and uncompiled notes once; checkpoints compile changes, and full SAVE preserves remaining source and selected review. Keep complete backups. You can disable or customize either persistence default during setup or later through recalibration.
+On compatible hosts new campaigns propose a [write-only play log](ADMIN/PLAY_PERSISTENCE.md) that appends a compact factual note after each completed PLAY response, plus announced CHECKPOINTs every 20 completed PLAY replies. Fresh boot reads compiled state and uncompiled notes once; checkpoints compile changes, and full SAVE preserves remaining source and selected review. Keep complete backups. You can disable or customize either persistence default during setup or later through recalibration.
 
 ## Prepare one campaign folder
 
-Download the [v0.9.8 game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8/RPG_OS_v0.9.8_Game.zip), extract it, and use the **RPG_OS_v0.9.8** folder as a dedicated campaign copy. Give your GM access to that folder. If you download the full repository instead, copy its **GAME** subfolder. Earlier tagged downloads retain their original builds. The public kit has no world or character and supplies Freeform. See [Installation](INSTALLATION.md), including manual export, or [Upgrade an existing campaign](ADMIN/UPGRADE_V08.md).
+Download the [v0.9.9 game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.9/RPG_OS_v0.9.9_Game.zip), extract it, and use the **RPG_OS_v0.9.9** folder as a dedicated campaign copy. Give your GM access to that folder. If you download the full repository instead, copy its **GAME** subfolder. Earlier tagged downloads retain their original builds. The public kit has no world or character and supplies Freeform. See [Installation](INSTALLATION.md), including manual export, or [Upgrade an existing campaign](ADMIN/UPGRADE_V08.md).
 
 ## Start
 
@@ -42,17 +42,19 @@ The GM gives a short command reminder at session start and end: `SAVE`, `CHECKPO
 
 ## Standard persistence defaults
 
-For a new campaign, the compact setup proposal includes the short write-only log and announced checkpointing by default. The log adds one compact factual note after every completed PLAY response, retaining outcomes and consequential first-established private facts or changes needed for continuity. It does not repeat dossiers, audit every turn or record private reasoning. The standard checkpoint cadence is **20 completed PLAY replies** since verified persistence, with one generic warning before the checkpoint on the following eligible response. Nothing runs unattended.
+On compatible hosts the compact setup proposal includes the short write-only log and announced checkpointing by default. The log adds one compact factual note after every completed PLAY response, retaining outcomes and consequential first-established private facts or changes needed for continuity. It does not repeat dossiers, audit every turn or record private reasoning. The standard checkpoint cadence is **20 completed PLAY replies** since verified persistence, with one generic warning before the checkpoint on the following eligible response. Nothing runs unattended. With fewer tools, ask for a protected manual save or an [export](INSTALLATION.md#hosts-without-direct-workspace-writes) as appropriate. Confirm what the app can actually preserve.
 
 You may decline either default during setup, or later say “disable autosave” / request recalibration of incremental recording. “Checkpoint now,” “save now,” “delay autosave” and “resume autosave” remain available. Additional early checkpoint triggers for consequential state, scene boundaries or supported context pressure are opt-in rather than part of the standard cadence.
 
 Keep the current model/reasoning setting until the outgoing save is verified. The checkpoint does not preserve new exact dialogue and cannot guarantee host memory transfer. Before discarding the chat or source access, perform full CLOSE or the applicable handover. Saving or switching retains the same play session unless you also end it. See [Autosave](ADMIN/AUTOSAVE.md).
 
+If a fresh chat reports an outstanding confirmation, keep the old conversation. Ask the GM to [inspect the last SAVE and transfer](ADMIN/INCREMENTAL_SAVE.md#transfer-to-a-new-play-task). A mixed closing reply or later play needs reconciliation. Where necessary use a separate **SAVE** on the outgoing host, then wait for its exact confirmation.
+
 ## Adjust or switch GMs
 
 Explain a mistake or request a change in ordinary language. Changing the approach does not silently rewrite established events or people. Later deepening may add current state, but an unexplained hidden cause behind an earlier portrayal remains unresolved unless independently established through the governing source/procedure.
 
-An existing campaign keeps its accepted generation and resolution methods after a program update. Select the encounter helper or fallback prospectively through [Recalibrate](ADMIN/RECALIBRATE.md) when desired and compatible; a diceless campaign does not acquire dice merely by installing v0.9.8.
+An existing campaign keeps its accepted generation and resolution methods after a program update. Select the encounter helper or fallback prospectively through [Recalibrate](ADMIN/RECALIBRATE.md) when desired and compatible; a diceless campaign does not acquire dice merely by installing v0.9.9.
 
 Save with the outgoing model before changing model or reasoning strength, then give the next GM the same updated folder and have it reload. For a mid-scene transfer, say:
 

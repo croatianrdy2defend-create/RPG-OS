@@ -1,4 +1,4 @@
-# INSTANCE schema — v0.9.8
+# INSTANCE schema — v0.9.9
 
 Cold ADMIN reference. An INSTANCE is one campaign run. The accepted agreement, current state, administrative session continuity, historical evidence, derivative preparation and optional review notes have different jobs. Normal PLAY does not load this schema.
 
@@ -30,9 +30,11 @@ After the table, include each of these level-two sections once. They are readabl
 
 - **Situation:** the actual scene, ongoing declared action, unresolved choice, and remaining uncommitted time when relevant. Use ordinary language. A resolved scene does not decide an unanswered choice. Continuation/compression follows the accepted agreement; no compulsory lifecycle enum.
 - **Character state:** materially current public conditions and selected resources, plus exact pointers to detailed PC authority. Do not reduce a complete sheet or consequential condition to a vague summary. A selected live total appears in exactly one current authority; other records may carry a maximum, derivation, or pointer.
-- **Open matters:** actual explicit PC goals, obligations, appointments, and unresolved public matters. Keep uncertainty and declared wording where material. Observed behavior and OOC preferences do not become PC goals. A matter is not automatically an active event.
+- **Open matters:** actual explicit PC goals, obligations, appointments, and unresolved public matters. Keep uncertainty and declared wording where material. A standing invitation may matter without committing the PC. Never promote observed behavior or OOC preferences to PC goals. Use a relevant route to an established interest when easily missed. No obligation or timer follows.
 - **Active processes:** established due conditions/processes that may need checking, including non-revelatory private watch pointers. Give the relevant condition and exact current/definition route, not the hidden value. No forecast or queue of prepared scenes. An accepted continuation duty belongs here when currently operative; authority to do a kind of GMing remains in the agreement.
 - **Relevant records:** exact useful routes to PC, people, current systems, knowledge, evidence, and applicable corrections. No compulsory hot roster, broad directory inventory, or instruction to load every route.
+
+Write KNOWN from the PC’s perspective. A sentence denying knowledge can still reveal the answer. Keep undisclosed facts at their private owners with spoiler-free routes.
 
 An empty section is `none`. Do not repeat a fact across sections merely to fill them. If a detail is owned elsewhere, retain a nonconflicting resume cue or pointer. Full detailed knowledge, private state, PC values, and lore remain independently retrievable.
 

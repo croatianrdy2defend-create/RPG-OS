@@ -1,4 +1,10 @@
-# RPG OS v0.9.8 architecture
+# RPG OS v0.9.9 architecture
+
+## Decisions during play
+
+[LAW](../GAME/OS/LAW.md) keeps the active GM instructions compact. Read specialized procedures at the point of need. The same [encounter](../GAME/OS/AGENT_STATE.md) can span many messages. Its temporary values survive changes of attention, and durable consequences survive departure. A place or relationship can lead the GM to a relevant record even when no appointment points there.
+
+[Session preparation](../GAME/ADMIN/SESSION.md) distinguishes an actionable invitation from a commitment. The player can leave an opportunity alone. Recording a development preserves the circumstances that can shape later behavior without scheduling a scene.
 
 ## Operating environment
 

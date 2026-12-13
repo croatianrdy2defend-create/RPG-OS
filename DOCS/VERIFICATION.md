@@ -1,5 +1,15 @@
 # RPG OS experimental verification
 
+## v0.9.9 — The Game Master Update (2026-12-13)
+
+On Windows, all 17 regression suites completed with **485 passed, 10 platform-specific skips and zero failures** across 495 cases. **All 19 distribution tests passed.** The clean unbound game passed structural validation with no findings. The inventory remains 67 files. New tests cover protected correction publication, preservation of earlier entries, interrupted writes, transfer of one verified save confirmation, rejection of subsequent play or feedback, and setup and release consistency. The existing 48-file historical evidence integrity check also passed. Those earlier sessions belong to their original release.
+
+Seven operational guides went from **14,126 to 8,156 words** (42.3% shorter). All GAME Markdown went from 68,986 to 63,186 words (8.4% shorter). The seven files are LAW, AGENT_STATE, BOOTSTRAP and RETRIEVAL in OS, plus SESSION, PLAY_PERSISTENCE and AUTOSAVE in ADMIN. Counts use whitespace splitting against commit `696431f`. They measure document length. Different routes load different sets of instructions. No token, speed or model-size improvement was measured.
+
+[Independent scene exercises and notes](../DEV/PLAYCHECKS.md) compared drafts with v0.9.8 r2. A fresh reader missed a personal detail in one early draft and recovered it after revision. The later six-note sample used 92 words against 124 in the reference. A blind comparison favored one early candidate's social exchange and professional decision. Short separate exercises checked a conflicting resume and a declined invitation. These are isolated samples from one model family. **No new long campaign or cross-model trial was run.**
+
+[Release notes](releases/V0.9.9_CHANGES.md) · [Test commands](../DEV/README.md)
+
 ## v0.9.8 same-version refinement — contextual living world (2026-09-18)
 
 The revised setup and runtime instructions passed unbound structural validation, all **17 distribution tests**, and **485 retained regression cases: 475 passed, 10 platform-specific skips, zero failed suites**. Separate source review checked contextual creation, preservation of prepared facts, current-state ownership and absence of private campaign content. No schema, engine, campaign template or package inventory changed. These checks do not demonstrate natural GM behavior; new behavioral trials remain **NOT RUN**.

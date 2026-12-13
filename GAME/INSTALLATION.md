@@ -1,14 +1,23 @@
-# Installation and portability — v0.9.8 experimental
+# Installation and portability — v0.9.9 experimental
 
 ## Standard write-only log for new campaigns
 
-New campaigns select the [write-only play log](ADMIN/PLAY_PERSISTENCE.md) by default unless the operator declines or customizes it during setup. Its normal-turn requirement is a compatible Python interpreter and permission to append a short factual note through `TOOLS/play_log.py`; one GM continues the campaign. No per-turn source inspection, receipt, hash, owner patch, callback or background worker is required. Original-source access is used at ADMIN full SAVE for actual available dialogue and review, with gaps disclosed.
+Before proposing storage, check capabilities in the actual campaign folder. Explain unknowns. Keep unsupported features off in new agreements. Preserve existing obligations when changing hosts.
+
+| Available capabilities | Proposed operation |
+|---|---|
+| Conversation or readable attachments only | Play from available sources and return manual exports. Identify missing access and provide essential guidance in chat. |
+| Verified durable reads and writes | Protected file saves and announced checkpoints. Without compatible helpers use ordinary SAVE, retaining unsaved facts in conversation. |
+| Compatible Python, writes and full saving | Offer the [short play log](ADMIN/PLAY_PERSISTENCE.md) with coordinated ADMIN compilation. |
+| Access to original exchanges | Preserve actual dialogue at full save within available coverage. Report gaps and unsupported transfers explicitly. |
+
+Python alone does not establish access to a conversation. Check source export and transfer compatibility before offering helper-backed persistence. Never invent host receipts or select a policy the host cannot complete. Generation, player control and world depth remain independent of storage.
 
 Preserve a complete backup for adoption and keep original dialogue, working log, compiled state and retained legacy/recovery material. Fresh boot reads compiled records and uncompiled notes once. Compile and full-save before an incompatible switch; an older reader cannot silently ignore newer working notes. An export-only host must disclose its lack of an actual append operation.
 
 ## A new campaign
 
-Download the [v0.9.8 game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8/RPG_OS_v0.9.8_Game.zip) and extract **RPG_OS_v0.9.8** into a dedicated campaign folder. If using the full repository, copy its **GAME** subfolder instead. Give that folder to your LLM; use one active campaign per copy. Start from [Quick start](QUICKSTART.md). Earlier tagged downloads keep their original bytes. The kit has blank unbound templates and Freeform, with no campaign module, character or artwork. The shared encounter helper is an optional procedure, not another engine. [Older releases](https://github.com/croatianrdy2defend-create/RPG-OS/releases) remain available.
+Download the [v0.9.9 game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.9/RPG_OS_v0.9.9_Game.zip) and extract **RPG_OS_v0.9.9** into a dedicated campaign folder. If using the full repository, copy its **GAME** subfolder instead. Give that folder to your LLM; use one active campaign per copy. Start from [Quick start](QUICKSTART.md). Earlier tagged downloads keep their original bytes. The kit has blank unbound templates and Freeform, with no campaign module, character or artwork. The shared encounter helper is an optional procedure, not another engine. [Older releases](https://github.com/croatianrdy2defend-create/RPG-OS/releases) remain available.
 
 The normal workflow requires the host to read named files, create and replace ordinary files, preserve them between chats, and let the model inspect what it wrote. An attachment may be readable without being writable. Establish the actual available operations during setup; use the export workflow below when needed. No paid API, background service or required script is part of the design. Smaller reference files help hosts that can only read entire files.
 
@@ -34,7 +43,7 @@ Recheck only affected capabilities when moving hosts. A host change does not aut
 
 1. Complete the latest save using the old compatible runtime. Finish or reconcile pending recovery and scene transfers before changing their dependencies.
 2. Keep a restorable copy of the entire campaign and its original runtime. Create a separate upgrade copy.
-3. Give the GM the v0.9.8 kit as the update source and say: "Open ADMIN/UPGRADE_V08.md from the new kit and prepare this campaign's upgrade in the separate copy."
+3. Give the GM the v0.9.9 kit as the update source and say: "Open ADMIN/UPGRADE_V08.md from the new kit and prepare this campaign's upgrade in the separate copy."
 4. Review the actual program-file change set and any material compatibility question. Preserve campaign-owned modules, engine adapters, instance records, archives, local modifications and recovery evidence as the procedure specifies.
 5. Apply the authorized update with recovery protection and readback. Resume from the preserved save after verification.
 

@@ -52,6 +52,32 @@ class LayoutTests(unittest.TestCase):
         for path in ('OS/LAW.md', 'OS/BOOTSTRAP.md', 'ADMIN/CLOSE_CONTRACT.md', 'ADMIN/RECOVERY.md', 'ADMIN/EVIDENCE_AUDIT.md', 'ADMIN/AUTOSAVE.md', 'ENGINE/freeform.md', 'TOOLS/evidence.py'):
             self.assertGreater((ROOT / 'GAME' / path).stat().st_size, 100)
 
+    def test_all_current_download_links_agree_with_the_game_version(self):
+        version = (ROOT / 'GAME/VERSION').read_text().strip()
+        paths = ('README.md', 'GAME/QUICKSTART.md', 'GAME/INSTALLATION.md',
+                 'DOCS/BEGINNER_GUIDE.md', 'DOCS/DISTRIBUTION.md')
+        urls = set()
+        for path in paths:
+            matches = re.findall(r'https://github[.]com/[^ )]+/releases/download/[^ )]+_Game[.]zip',
+                                 (ROOT / path).read_text(encoding='utf-8'))
+            self.assertTrue(matches, path)
+            urls.update(matches)
+        self.assertEqual(len(urls), 1, urls)
+        v = re.escape(version)
+        self.assertRegex(urls.pop(), rf'/game-v{v}(?:-r[0-9]+)?/RPG_OS_v{v}_Game[.]zip$')
+        notes = f'DOCS/releases/V{version}_CHANGES.md'
+        self.assertTrue((ROOT / notes).is_file())
+        self.assertIn(notes, json.loads((ROOT / 'DEV/legacy_map.json').read_text()).values())
+
+    def test_setup_and_gameplay_use_the_scheduler_default(self):
+        source = (ROOT / 'GAME/TOOLS/autosave.py').read_text(encoding='utf-8')
+        interval = int(re.search(r'interval: int = (\d+)', source)[1])
+        for path in ('GAME/ADMIN/NEW_GAME.md', 'GAME/ADMIN/AUTOSAVE.md', 'GAME/QUICKSTART.md'):
+            body = (ROOT / path).read_text(encoding='utf-8')
+            values = re.findall(r'(?i)\b(\d+)[ -]completed[ -]PLAY[ -]repl(?:ies|y)\b', body)
+            self.assertEqual({int(n) for n in values}, {interval}, path)
+        self.assertIn('Early triggers are opt-in', (ROOT / 'GAME/ADMIN/NEW_GAME.md').read_text(encoding='utf-8'))
+
     def test_homepage_distinguishes_download_documentation_and_tests(self):
         text = (ROOT / 'README.md').read_text()
         for label in ('GAME/README.md', 'DOCS/README.md', 'TEST_REPORTS/', '_Game.zip', 'Code → Download ZIP'):

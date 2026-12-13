@@ -6,6 +6,8 @@ Use only when selected by the bound engine and accepted agreement. This helper i
 
 ## Establish scope before input
 
+Check continuity first. Splitting one fictional interaction over multiple messages, a pause and a connected farewell must give the same opportunities for generation as playing it in one message. Reuse active determinations. Resolve genuine endings through AGENT_STATE.
+
 Recover surviving state and sources for actual nature, control, capacities, senses and circumstances. Establish sufficient enduring personal/entity basis and relevant relationships before dependent behavior under `OS/AGENT_STATE.md`; these temporary draws cannot replace that basis. Locate the decision owner and local discretion. Group membership, intelligence or power implies no shared mind, unlimited knowledge or human psychology. No exhaustive biography is required.
 
 Before dependent individual behavior involving the PC, complete **Condition and mode; Priorities and constraints; Perception and appraisal; Attraction; Engagement stance**. Each needs a concrete value, supported inapplicability, or a precise source/perception limitation with its ending condition. Unknown is not neutral, absent or inapplicable. Retrieve missing required authority; fill eligible gaps rather than defaulting them to neutrality. NPC-to-NPC activity does not trigger PC baselines or an all-pairs attraction/appraisal matrix; establish its relevant facts under the core procedure.

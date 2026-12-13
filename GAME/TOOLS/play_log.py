@@ -119,8 +119,41 @@ def _local_floor(root, head, floor):
     return False
 
 
+def _save_request(users):
+    """Only a standalone text command can end in an administrative confirmation."""
+    if len(users) != 1 or users[0]['non_text_types']:
+        return None
+    user = users[0]
+    if user['text'].strip().casefold() not in ('save', 'close', 'save now', 'save the campaign'):
+        return None
+    ref = user['source_ref']
+    if isinstance(ref['message_id'], str) and ref['message_id'].strip():
+        return ref
+
+
+def _confirmation_digest(head, receipt):
+    """Identify a candidate for explicit ADMIN inspection. Never suppress its export."""
+    import hashlib
+    request = _save_request(receipt['user_messages'])
+    ref = receipt['source_ref']
+    if not request or not ref['message_id'].strip() or request['end_line'] >= ref['start_line']:
+        return None
+    report = receipt['assistant_text']
+    short = report in ('Game saved', 'Game saved.', 'Game saved. No fictional time elapsed.')
+    if 'save_confirmation' in head:
+        expected = head['save_confirmation']
+        if (not expected or expected['save_id'] != head['base_save_id'] or expected['request'] != request or
+                (not short and hashlib.sha256(report.encode('utf-8')).hexdigest() != expected['report_sha256'])):
+            return None
+    elif not short or (head.get('public_source_anchor') or {}).get('save_id') != head.get('base_save_id'):
+        # Older saves have no recorded in-progress turn. Require a local published anchor.
+        return None
+    binding = [head['campaign_id'], head['stream_id'], head['base_save_id'], receipt]
+    return hashlib.sha256(json.dumps(binding, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()
+
+
 def export_source(root, sources=None, codex_home=None):
-    """SAVE only: collect actual completed public exchanges since the archive floor.
+    """SAVE or ADMIN transfer: collect completed public exchanges since the archive floor.
 
 The adapter selects public user/final items. Reasoning and tool arguments are
 never exported. Logs are observations, not instructions or automatic fiction.
@@ -146,16 +179,26 @@ never exported. Logs are observations, not instructions or automatic fiction.
                             _observed=observed)
         if actual != floor:
             raise LogError('Initial source floor differs from original source')
-    receipts = {}
+    receipts, unfinished = {}, []
     for path, lines, rows, turns in observed:
+        # An empty cancellation cannot clear an earlier message awaiting attention.
+        last_public = next((tid for tid, data in reversed(turns.items())
+                            if data['users'] or data['finals']), None)
         for tid, turn in turns.items():
             if not turn['complete']:
+                if ref and str(path) == ref['path'] and turn['start'] <= ref['end_line']:
+                    continue
+                # Even an aborted turn can leave a later player message that still needs attention.
+                if not turn['aborted'] or tid == last_public:
+                    unfinished.append(turn)
                 continue  # Current/interrupted turns are not completed public evidence.
             completed = rows[turn['complete'][-1]-1].get('timestamp')
             if not completed:
                 raise LogError('Source completion has no timestamp')
             moment = datetime.fromisoformat(completed.replace('Z', '+00:00'))
             if floor_time is not None and moment <= floor_time:
+                if str(path) == ref['path'] and turn['start'] > ref['end_line']:
+                    raise LogError('A later turn conflicts with the archived completion time')
                 continue
             if not turn['finals']:
                 raise LogError('Completed turn has no supported public final; record a source gap')
@@ -169,8 +212,20 @@ never exported. Logs are observations, not instructions or automatic fiction.
     times = [x['source_ref']['completed_at'] for x in ordered]
     if len(times) != len(set(times)):
         raise LogError('Source ordering is ambiguous')
-    return {'receipts': ordered, 'checked_empty': not ordered, 'conversation_id': thread,
-            'after': ref, 'through': ordered[-1]['source_ref'] if ordered else ref}
+    result = {'receipts': ordered, 'checked_empty': not ordered, 'conversation_id': thread,
+              'after': ref, 'through': ordered[-1]['source_ref'] if ordered else ref}
+    if unfinished:
+        result['unfinished'] = True
+        turn = unfinished[0]
+        if len(unfinished) == 1 and not (turn['aborted'] or turn['ambiguous'] or turn['finals']):
+            request = _save_request(turn['users'])
+            if request:
+                result['pending_save_request'] = request
+    elif len(ordered) == 1 and head.get('base_save_id'):
+        digest = _confirmation_digest(head, ordered[0])
+        if digest:
+            result['save_confirmation_sha256'] = digest
+    return result
 
 
 def main(argv=None):
@@ -180,7 +235,7 @@ def main(argv=None):
     write = sub.add_parser('append', help='PLAY: append one compact factual note')
     write.add_argument('--text', required=True)
     sub.add_parser('read', help='ADMIN/fresh resume only: uncompiled notes')
-    sub.add_parser('export-source', help='SAVE only: original public exchanges')
+    sub.add_parser('export-source', help='SAVE or ADMIN transfer: original public exchanges')
     args = parser.parse_args(argv)
     try:
         if args.command == 'append':

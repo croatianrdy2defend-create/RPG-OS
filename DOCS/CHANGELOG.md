@@ -2,6 +2,14 @@
 
 All notable RPG OS prototype releases and design milestones are recorded here. The project is in public testing; version labels describe protocol releases, not proof of long-campaign reliability.
 
+## v0.9.9 — The Game Master Update (2026-12-13)
+
+- Shorten GM, startup, session and autosave instructions. Give the player meaningful decisions and portray chosen experiences directly.
+- Carry established relationships, interests and emotional consequences through ordinary pauses and returns. Preserve selected mechanics and real rolls.
+- Record changes once. Choose persistence by actual host capability and keep early checkpoint triggers opt-in.
+- Handle a supported trailing SAVE confirmation during transfer and publish new correction references with their protected full save.
+- Add isolated transfer and correction regressions, release consistency checks and a comparative play protocol. [Release notes](releases/V0.9.9_CHANGES.md) · [Verification](VERIFICATION.md).
+
 ## v0.9.8 — concrete people and a continuing world (2026-09-18)
 
 - **2026-09-18, same-version living-world refinement:** Lore guides creation of specific people, ties and circumstances when relevant, before dependent conduct; setup needs no prewritten background roster or fixed situation tracks. Established consequences shape later conversations, work and social life, with positive and negative cultural experience where supported and no incident quotas. Preserve prepared modules and established facts. Distribution revision `game-v0.9.8-r2` retains software version 0.9.8 and the original release assets.

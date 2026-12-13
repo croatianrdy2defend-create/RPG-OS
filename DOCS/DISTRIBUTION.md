@@ -1,10 +1,10 @@
 # Game-only distribution and repository layout
 
-**Current download: universal, unbound v0.9.8, distribution revision r2.** See [the release changes](releases/V0.9.8_CHANGES.md) and [verification scope](VERIFICATION.md). The repository separation described below was introduced on 11 September under v0.9.6; its historical verification remains identified separately. Distribution checks are not campaign playtests.
+**The universal v0.9.9 kit starts unbound.** See [release changes](releases/V0.9.9_CHANGES.md) and [verification scope](VERIFICATION.md).
 
 ## Choose what to download
 
-[Download the current game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.8-r2/RPG_OS_v0.9.8_Game.zip). The [v0.9.8 distribution release](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.8-r2) includes the playable asset, SHA-256 checksums and a file manifest. The software version, ZIP filename and extracted folder remain 0.9.8. The separate `game-v0.9.8-r2` tag identifies this revision; the original `game-v0.9.8` release and all earlier releases retain their assets and tags.
+[Download the game-only ZIP](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.9/RPG_OS_v0.9.9_Game.zip). The [release](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.9) includes SHA-256 checksums and a manifest. Earlier releases, including both v0.9.8 distributions, keep their original assets and tags.
 
 GitHub's **Code → Download ZIP** remains a complete repository download. GitHub's automatically generated source-code archives also contain the repository. The explicitly named `_Game.zip` asset is the smaller playable download.
 
@@ -20,7 +20,7 @@ Markdown is also the format of the game itself: `GAME/OS/LAW.md` and the saving 
 
 ## Workspaces and existing campaigns
 
-The folder containing `OS/AGENTS.md` is the campaign workspace. Inside a full checkout that folder is GAME; in the playable download it is the extracted `RPG_OS_v0.9.8` folder. Saved routes retain their existing names such as `INSTANCE/NOW.md`. Do not add a `GAME/` prefix inside a save or point the loader at the parent repository.
+The folder containing `OS/AGENTS.md` is the campaign workspace. Inside a full checkout that folder is GAME; in the playable download it is the extracted `RPG_OS_v0.9.9` folder. Saved routes retain their existing names such as `INSTANCE/NOW.md`. Do not add a `GAME/` prefix inside a save or point the loader at the parent repository.
 
 Existing campaigns are not automatically moved, reset or upgraded. Never extract blank `INSTANCE`, `ARCHIVE` or module templates over live files. Use the [protected upgrade procedure](../GAME/ADMIN/UPGRADE_V08.md) on a separate copy when applying program changes. Old optional documentation can remain in an existing campaign; absence of those optional documents is no longer a structural failure.
 

@@ -164,6 +164,11 @@ def load_document(root: Path, relative: str, expected_sha256=None) -> dict:
             raise SourceError("Source changed while reading it.", "source_changed")
     except OSError as exc:
         raise SourceError("Source could not be read.", "unreadable_source") from exc
+    return document_from_bytes(canonical_root, source.relative_to(canonical_root).as_posix(), raw, expected_sha256)
+
+
+def document_from_bytes(root: Path, relative: str, raw: bytes, expected_sha256=None) -> dict:
+    """Parse supplied bytes for a caller-checked path, including unpublished proposals."""
     digest = _digest(raw)
     if expected_sha256 is not None:
         if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256):
@@ -178,8 +183,8 @@ def load_document(root: Path, relative: str, expected_sha256=None) -> dict:
         raise SourceError("Source contains NUL bytes and is not supported as text.", "binary_source")
     lines = _exact_lines(text)
     return {
-        "root_id": root_identity(canonical_root),
-        "path": source.relative_to(canonical_root).as_posix(),
+        "root_id": root_identity(root),
+        "path": relative,
         "sha256": digest,
         "text": text,
         "lines": lines,
