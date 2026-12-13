@@ -3,6 +3,14 @@
 
 **Persistent solo role-playing with an AI game master.** Build a world, choose your character, play through conversation, and return to a campaign whose history lives in readable files.
 
+## v0.9.9 is here · The Game Master Update
+
+You sit down for tea at the radio station. Two colleagues are already teasing each other about a shift one of them covered. Later, in the studio, you hear a breath just before a recorded admission. Cutting it would make the speaker sound more certain. Do you leave it in?
+
+That’s the kind of choice this update aims to give you. The GM can let colleagues carry on their own conversations and trust your character to handle routine work. Shorter play notes retain the personal details that matter when you come back.
+
+[**Download v0.9.9**](https://github.com/croatianrdy2defend-create/RPG-OS/releases/download/game-v0.9.9/RPG_OS_v0.9.9_Game.zip) · [Changelog](DOCS/CHANGELOG.md) · [Release notes](DOCS/releases/V0.9.9_CHANGES.md) · [What we tested](DOCS/VERIFICATION.md)
+
 ## Start your first campaign
 
 **New to GitHub or AI agents? Start here. No programming is required.** RPG OS is a folder of instructions and campaign records. You talk to an AI game master; it uses those files to run the game and save your progress. There is no separate RPG OS application to launch.
@@ -105,10 +113,6 @@ The report covers successes, failures, deliberately corrupted saves, conversatio
 ## Learn more
 
 [Why I built RPG OS](DOCS/OVERVIEW.md) · [Architecture](DOCS/ARCHITECTURE.md) · [How the mechanics work](DOCS/MECHANICS.md) · [Host compatibility](DOCS/HOST_CONTRACT.md) · [Verification](DOCS/VERIFICATION.md)
-
-**Current release · v0.9.9 · The Game Master Update**
-
-The GM can let a conversation carry on around you, show you the article you chose to read and let a character’s expertise handle routine work. You decide what to do when the approach or consequences matter. Shorter instructions and change notes leave more room for play. The update also repairs two save and transfer cases. [Release notes](DOCS/releases/V0.9.9_CHANGES.md) · [Verification and limits](DOCS/VERIFICATION.md) · [Package contents](DOCS/DISTRIBUTION.md).
 
 For an existing campaign, keep a complete backup and use the [protected upgrade procedure](GAME/ADMIN/UPGRADE_V08.md). Never overwrite live campaign records with blank installation templates.
 

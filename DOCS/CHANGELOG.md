@@ -4,11 +4,27 @@ All notable RPG OS prototype releases and design milestones are recorded here. T
 
 ## v0.9.9 — The Game Master Update (2026-12-13)
 
-- Shorten GM, startup, session and autosave instructions. Give the player meaningful decisions and portray chosen experiences directly.
-- Carry established relationships, interests and emotional consequences through ordinary pauses and returns. Preserve selected mechanics and real rolls.
-- Record changes once. Choose persistence by actual host capability and keep early checkpoint triggers opt-in.
-- Handle a supported trailing SAVE confirmation during transfer and publish new correction references with their protected full save.
-- Add isolated transfer and correction regressions, release consistency checks and a comparative play protocol. [Release notes](releases/V0.9.9_CHANGES.md) · [Verification](VERIFICATION.md).
+### Gameplay
+
+- The GM can bring an ongoing conversation, a standing invitation or a developing local situation into a scene. People have interests and ties to each other before the player arrives. They can keep pursuing them if the player walks away.
+- Routine work can proceed within the player's instructions. The GM pauses when a choice of approach, a risk, an expense or a commitment could change the outcome.
+- A pause or brief shift in attention keeps the relevant encounter results in effect. The GM retains personal discoveries and emotional consequences across scenes.
+
+### Saving and continuity
+
+- Setup checks which files and conversation records the host can actually access. Compatible hosts offer short working notes and an announced checkpoint every 20 completed play replies. Players can choose either option independently.
+- Working notes record changes once. On resume, the GM checks conflicting drafts against the conversation before applying them.
+- Full saves with write-only logging can now publish a correction together with the source entries that cite it. Earlier correction text stays intact.
+- A single verified save confirmation can now be preserved during chat transfer. An empty cancellation can no longer hide interrupted feedback.
+
+**Switching chats with write-only logging?** If the closing exchange includes feedback, a skip or other information, keep the old chat open and send a standalone **SAVE** there before [transferring](../GAME/ADMIN/INCREMENTAL_SAVE.md#transfer-to-a-new-play-task).
+
+### Scope and testing
+
+- Seven operational guides are 42% shorter by word count. The game still contains 67 files and keeps the existing campaign format and selected mechanics.
+- Windows checks passed with 485 regression tests, 10 platform-specific skips and 19 distribution tests. Short scene comparisons covered group conversation, professional decisions, conflicting notes and declining an invitation. Long-term play with this version remains untested.
+
+[Release and download](https://github.com/croatianrdy2defend-create/RPG-OS/releases/tag/game-v0.9.9) · [Detailed notes](releases/V0.9.9_CHANGES.md) · [Scene comparisons](../DEV/PLAYCHECKS.md) · [Verification](VERIFICATION.md)
 
 ## v0.9.8 — concrete people and a continuing world (2026-09-18)
 
